@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Website resmi SMP IPIEMS Surabaya — Satukan Hati Gapai Prestasi. Jl. Raya Menur No. 125 Surabaya. Info SPMB/PPDB, profil, program, fasilitas, ekstrakurikuler, berita, dan kontak sekolah.">
+<link rel="icon" href="assets/logo.png">
+<title>SMP IPIEMS Surabaya — Satukan Hati Gapai Prestasi</title>
+<style>
+:root{
+  --navy:#123a8f; --navy2:#0b2560; --blue:#1d5fd6; --red:#c8102e; --gold:#f5b301;
+  --bg:#f4f7fd; --card:#ffffff; --ink:#16233f; --muted:#5a6a8a; --line:#dbe4f5;
+  --soft:#e8effc; --ok:#0e7a3d; --warnbg:#fff4d6; --warnink:#7a5200; --warnline:#e8c766;
+  --shadow:0 10px 30px rgba(11,37,96,.12); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0a1226;--card:#111d3d;--ink:#eef3ff;--muted:#a9b8d8;--line:#24355f;--soft:#16264f;
+  --warnbg:#3a2f0d;--warnink:#ffd97a;--warnline:#8a6d1f;--shadow:0 10px 30px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%} a{color:var(--blue)} h1,h2,h3{line-height:1.25;margin:0 0 .5rem}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+button,input,select,textarea{font:inherit;min-height:40px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--red);color:#fff;border:0;
+  padding:.7rem 1.3rem;border-radius:999px;font-weight:700;text-decoration:none;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)} .btn.blue{background:var(--navy)} .btn.gold{background:var(--gold);color:#3a2a00}
+.btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+@media (prefers-color-scheme:dark){.btn.ghost{color:#cfe0ff;border-color:#7ea6f2}}
+/* top bar jam */
+.topbar{background:var(--navy2);color:#dbe7ff;font-size:.9rem;padding:.4rem 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.topbar b{color:#fff}
+/* header */
+header.site{background:var(--card);border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:60;box-shadow:0 2px 14px rgba(11,37,96,.08)}
+.head-in{display:flex;align-items:center;gap:14px;padding:10px 0}
+.head-in .logo{height:58px;width:auto}
+.head-in .akr{height:52px;width:auto;margin-left:auto}
+.brand h1{font-size:1.45rem;color:var(--navy);letter-spacing:.02em;margin:0}
+@media (prefers-color-scheme:dark){.brand h1{color:#cfe0ff}}
+.brand p{margin:0;color:var(--red);font-weight:700;font-size:.95rem}
+.brand small{color:var(--muted)}
+.burger{margin-left:auto;background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  width:46px;height:46px;font-size:1.3rem;cursor:pointer;color:var(--ink)}
+nav.main{display:none;border-top:1px solid var(--line)}
+nav.main.open{display:block}
+nav.main .wrap{display:flex;flex-direction:column;padding-top:6px;padding-bottom:10px}
+nav.main a{color:var(--ink);text-decoration:none;font-weight:600;padding:.65rem .4rem;border-bottom:1px solid var(--line)}
+nav.main a:last-child{border-bottom:0} nav.main a:hover{color:var(--red)}
+nav.main a.ppdb{color:var(--red)}
+@media(min-width:900px){
+  .burger{display:none} .head-in .akr{margin-left:0}
+  nav.main{display:block} nav.main .wrap{flex-direction:row;gap:4px;padding-top:0;padding-bottom:0}
+  nav.main a{border-bottom:0;padding:.7rem .85rem}
+  .brand h1{font-size:1.7rem}
+}
+/* running text pelan */
+.ticker{background:var(--gold);color:#3a2a00;overflow:hidden;white-space:nowrap;font-weight:700}
+.ticker .track{display:inline-block;padding:.45rem 0;animation:tick 75s linear infinite;will-change:transform}
+.ticker:hover .track{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .track{animation:none}html{scroll-behavior:auto}}
+/* slider: foto utuh tidak kepotong */
+.slider{position:relative;background:var(--navy2);overflow:hidden}
+.slide{display:none;position:relative}
+.slide.on{display:block}
+.slide .frame{height:min(62vw,540px);display:flex;align-items:center;justify-content:center;position:relative}
+.slide .blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.55);transform:scale(1.15)}
+.slide .main{position:relative;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 8px 40px rgba(0,0,0,.45)}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem 2.7rem;color:#fff;text-align:center;
+  background:linear-gradient(transparent,rgba(4,14,40,.85));font-weight:700;font-size:1.05rem}
+.snav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:48px;height:48px;border-radius:50%;
+  border:0;background:rgba(255,255,255,.92);color:var(--navy);font-size:1.5rem;cursor:pointer;box-shadow:var(--shadow)}
+.snav.prev{left:12px}.snav.next{right:12px}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;gap:8px;justify-content:center;z-index:5}
+.dots button{width:14px;height:14px;min-height:14px;border-radius:999px;border:2px solid #fff;background:transparent;cursor:pointer;padding:0}
+.dots button.on{background:var(--gold);width:30px}
+/* hero */
+.hero{text-align:center;padding:2.4rem 0 1rem}
+.hero h2{font-size:clamp(1.7rem,5vw,2.7rem);color:var(--navy)}
+@media (prefers-color-scheme:dark){.hero h2{color:#cfe0ff}}
+.hero .slogan{color:var(--red);font-weight:800;font-size:clamp(1.05rem,3vw,1.35rem);margin:.2rem 0 .6rem}
+.hero p{max-width:760px;margin:.4rem auto;color:var(--muted)}
+.hero .cta{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:1.6rem 0 .4rem}
+@media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.35rem;color:var(--navy)}
+@media (prefers-color-scheme:dark){.stat b{color:#9dbcf5}}
+.stat span{color:var(--muted);font-size:.9rem}
+section.block{padding:2.6rem 0 1rem}
+.sec-head{text-align:center;margin-bottom:1.6rem}
+.sec-head h2{font-size:clamp(1.5rem,4vw,2.1rem);color:var(--navy)}
+@media (prefers-color-scheme:dark){.sec-head h2{color:#cfe0ff}}
+.sec-head p{color:var(--muted);max-width:720px;margin:.3rem auto}
+.sec-head .bar{width:74px;height:5px;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--gold));margin:.7rem auto 0}
+.grid{display:grid;gap:16px}
+@media(min-width:700px){.grid.c2{grid-template-columns:repeat(2,1fr)}.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow)}
+.card h3{color:var(--navy)} @media (prefers-color-scheme:dark){.card h3{color:#cfe0ff}}
+.card p,.card li{color:var(--muted)} .card ul{margin:.4rem 0;padding-left:1.2rem}
+.ph{color:var(--warnink);background:var(--warnbg);border:1px dashed var(--warnline);border-radius:8px;padding:.05rem .4rem;font-weight:600}
+figure.photo{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+figure.photo .box{background:var(--navy2);display:flex;align-items:center;justify-content:center;height:230px}
+figure.photo img{max-width:100%;max-height:100%;object-fit:contain}
+figure.photo figcaption{padding:.8rem 1rem;font-weight:700}
+figure.photo figcaption small{display:block;font-weight:400;color:var(--muted)}
+.sambutan{display:grid;gap:18px}
+@media(min-width:860px){.sambutan{grid-template-columns:1.5fr 1fr}}
+.sambutan .more{display:none}.sambutan.open .more{display:block}
+.visi{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:var(--radius);padding:1.6rem;text-align:center;box-shadow:var(--shadow)}
+.visi h3{color:var(--gold)} .visi p{font-size:1.15rem;font-weight:700;margin:.3rem 0}
+.motto{text-align:center;font-weight:800;color:var(--red);font-size:1.1rem;margin-top:1rem}
+.news-card .date{color:var(--red);font-weight:700;font-size:.88rem}
+.news-card img{width:100%;height:200px;object-fit:contain;background:var(--navy2);border-radius:12px}
+.galeri figure.photo .box{height:210px;cursor:zoom-in}
+.poster{height:auto!important} .poster img{width:100%;height:auto}
+.alert{border-radius:14px;padding:1rem 1.2rem;margin:1rem 0;border:1.5px solid}
+.alert.warn{background:var(--warnbg);color:var(--warnink);border-color:var(--warnline)}
+.alert.ok{background:#e4f6ea;color:#0b5a2c;border-color:#7fc795}
+@media (prefers-color-scheme:dark){.alert.ok{background:#0d2f1c;color:#9fe3b6}}
+form .row{display:grid;gap:12px} @media(min-width:700px){form .row{grid-template-columns:1fr 1fr}}
+label.f{display:block;font-weight:700;margin:.7rem 0 .25rem}
+input[type=text],input[type=email],input[type=tel],input[type=password],input[type=url],input[type=date],select,textarea{
+  width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+textarea{min-height:90px}
+.kontak a.telp{font-weight:800;text-decoration:none}
+footer{background:var(--navy2);color:#c9d9f8;margin-top:3rem;padding:2.2rem 0 1.4rem}
+footer h3{color:#fff} footer a{color:#ffd97a}
+.foot-grid{display:grid;gap:1.4rem} @media(min-width:800px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
+.copy{border-top:1px solid #27407c;margin-top:1.6rem;padding-top:1rem;font-size:.9rem;text-align:center}
+/* chatbot */
+.chat-fab{position:fixed;right:16px;z-index:80;background:var(--navy);color:#fff;border:0;border-radius:999px;
+  padding:.85rem 1.3rem;font-weight:800;cursor:pointer;box-shadow:var(--shadow);min-height:52px;
+  bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.chatbox{position:fixed;right:12px;z-index:81;width:min(380px,calc(100vw - 24px));background:var(--card);
+  border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;
+  bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.chatbox.open{display:flex}
+.chat-head{background:var(--navy);color:#fff;padding:.8rem 1rem;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.chat-head button{background:transparent;border:0;color:#fff;font-size:1.2rem;cursor:pointer;min-width:40px}
+.chat-log{padding:12px;overflow-y:auto;max-height:46vh;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:86%;padding:.6rem .85rem;border-radius:16px;font-size:.94rem;white-space:pre-line}
+.msg.bot{background:var(--soft);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+.chips button{border:1.5px solid var(--navy);color:var(--navy);background:transparent;border-radius:999px;
+  padding:.35rem .8rem;font-weight:700;cursor:pointer;min-height:36px;font-size:.88rem}
+@media (prefers-color-scheme:dark){.chips button{color:#cfe0ff;border-color:#7ea6f2}}
+.chat-in{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chat-in input{flex:1}.chat-in button{background:var(--red);color:#fff;border:0;border-radius:12px;padding:0 1.1rem;font-weight:800;cursor:pointer}
+/* modal / lightbox / admin */
+.overlay{position:fixed;inset:0;background:rgba(4,14,40,.72);z-index:90;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 12px}
+.overlay.open{display:flex}
+.dialog{background:var(--card);border-radius:20px;max-width:680px;width:100%;padding:1.4rem;box-shadow:var(--shadow)}
+.dialog h3{color:var(--navy)} @media (prefers-color-scheme:dark){.dialog h3{color:#cfe0ff}}
+.x{float:right;background:var(--soft);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+.lightbox img{max-width:100%;max-height:78vh;object-fit:contain;display:block;margin:0 auto}
+.lightbox p{text-align:center;color:#fff;font-weight:700}
+.admin-item{border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;margin:.5rem 0;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.admin-item span{flex:1;min-width:160px}
+.small-btn{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.45rem .9rem;font-weight:700;cursor:pointer;color:var(--ink);min-height:40px}
+.small-btn.danger{color:var(--red)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:1rem 0}
+.tabs button{border:1.5px solid var(--navy);background:transparent;color:var(--navy);border-radius:999px;padding:.45rem 1rem;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.tabs button{color:#cfe0ff;border-color:#7ea6f2}.tabs button.on{background:var(--blue);color:#fff}}
+code{background:var(--soft);padding:.1rem .4rem;border-radius:6px;font-size:.88em;word-break:break-all}
+@media(max-width:600px){.chat-fab{width:56px;height:56px;border-radius:50%;padding:0;font-size:1.35rem;right:12px}.fab-txt{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span>🕐 <b id="jam">Memuat jam…</b></span>
+  <span>📞 (031) 5923769 &nbsp;·&nbsp; ✉️ info@smp-ipiems.sch.id</span>
+</div></div>
+
+<header class="site">
+  <div class="wrap head-in">
+    <img class="logo" src="assets/logo.png" alt="Logo SMP IPIEMS Surabaya">
+    <div class="brand">
+      <h1>SMP IPIEMS SURABAYA</h1>
+      <p>Satukan Hati Gapai Prestasi</p>
+      <small>Jl. Raya Menur No. 125, Surabaya</small>
+    </div>
+    <img class="akr" src="assets/akreditasi.png" alt="Terakreditasi A" title="Terakreditasi A">
+    <button class="burger" id="burger" aria-label="Buka menu">☰</button>
+  </div>
+  <nav class="main" id="nav"><div class="wrap">
+    <a href="#profil">Profil</a><a href="#program">Program</a><a href="#fasilitas">Fasilitas</a>
+    <a href="#ekskul">Ekstrakurikuler</a><a href="#berita">Berita</a>
+    <a href="#ppdb" class="ppdb">PPDB / SPMB</a><a href="#galeri">Galeri</a><a href="#kontak">Kontak</a>
+  </div></nav>
+</header>
+
+<div class="ticker" aria-label="Pengumuman berjalan"><div class="track" id="tickerTrack"></div></div>
+
+<div class="slider" id="slider" aria-label="Foto kegiatan SMP IPIEMS Surabaya"></div>
+
+<main class="wrap">
+  <div class="hero">
+    <h2>Selamat Datang di SMP IPIEMS Surabaya</h2>
+    <p class="slogan">“Satukan Hati Gapai Prestasi”</p>
+    <p>Sekolah menengah pertama terakreditasi <b>A</b> di Jl. Raya Menur No. 125 Surabaya — unggul dalam kualitas dan berwawasan global berdasarkan iman dan taqwa kepada Tuhan Yang Maha Esa.</p>
+    <div class="cta">
+      <a class="btn" href="#ppdb">📝 Info PPDB / SPMB</a>
+      <a class="btn blue" href="https://wa.me/6282143473796?text=Assalamualaikum%2C%20saya%20ingin%20bertanya%20tentang%20SMP%20IPIEMS%20Surabaya." target="_blank" rel="noopener">💬 WhatsApp Sekolah</a>
+      <a class="btn ghost" href="#profil">Kenali Sekolah</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>Akreditasi A</b><span>Terakreditasi A</span></div>
+      <div class="stat"><b>8 Ekskul</b><span>Pramuka s.d. Baca Tulis Qur’an</span></div>
+      <div class="stat"><b>08.00–15.00</b><span>Layanan SPMB setiap hari (WIB)</span></div>
+      <div class="stat"><b>Subsidi SPP</b><span>Program subsidi gelombang SPMB</span></div>
+    </div>
+  </div>
+</main>
+
+<main class="wrap">
+
+<section class="block" id="profil">
+  <div class="sec-head"><h2>Profil Sekolah</h2><div class="bar"></div></div>
+  <div class="sambutan" id="sambutan">
+    <article class="card">
+      <h3>Sambutan Kepala Sekolah</h3>
+      <p><i>Assalamu’alaikum wr.wb.</i></p>
+      <p>Puji syukur kepada Allah SWT, Tuhan Yang Maha Esa, yang telah memberikan rahmat dan anugerah-Nya sehingga website SMP IPIEMS Surabaya ini dapat terbit. Salah satu tujuan dari website ini adalah untuk menjawab setiap kebutuhan informasi dengan memanfaatkan sarana teknologi informasi yang ada.</p>
+      <div class="more">
+        <p>Kami sadar sepenuhnya dalam rangka memajukan pendidikan di era berkembangnya teknologi informasi yang begitu pesat, sangat diperlukan berbagai sarana prasarana yang kondusif, kebutuhan berbagai informasi siswa, guru, orang tua maupun masyarakat, sehingga kami berusaha mewujudkan hal tersebut semaksimal mungkin.</p>
+        <p>Semoga dengan adanya website ini dapat membantu dan bermanfaat, terutama informasi yang berhubungan dengan pendidikan, ilmu pengetahuan dan informasi seputar SMP IPIEMS Surabaya. Besar harapan kami, sarana ini dapat memberi manfaat bagi semua pihak yang ada di lingkup pendidikan dan pemerhati pendidikan khususnya bagi SMP IPIEMS Surabaya.</p>
+        <p>Akhirnya kami mengharapkan masukan dari berbagai pihak untuk website ini agar kami terus belajar dan meng-update diri, sehingga tampilan, isi dan mutu website akan terus berkembang dan lebih baik nantinya. Terima kasih atas kerjasamanya, maju terus untuk mencapai SMP IPIEMS Surabaya yang lebih baik lagi.</p>
+        <p><i>Wassalamu’alaikum wr.wb.</i></p>
+        <p><b>Kepala SMP IPIEMS Surabaya</b><br><span class="ph">[Nama kepala sekolah]</span></p>
+      </div>
+      <button class="small-btn" id="sambutanBtn" type="button">Baca selengkapnya</button>
+    </article>
+    <div>
+      <div class="visi">
+        <h3>VISI</h3>
+        <p>“Unggul dalam kualitas dan berwawasan global berdasarkan iman dan taqwa kepada Tuhan Yang Maha Esa.”</p>
+      </div>
+      <p class="motto">MOTTO: “Terbaik merupakan tujuan, menjadi lebih baik adalah kewajiban.”</p>
+      <article class="card" style="margin-top:1rem">
+        <h3>Identitas Sekolah</h3>
+        <ul>
+          <li><b>Nama:</b> SMP IPIEMS Surabaya</li>
+          <li><b>Alamat:</b> Jl. Raya Menur No. 125, Surabaya <span class="ph">[Kelurahan/Kecamatan/Kode Pos]</span></li>
+          <li><b>Akreditasi:</b> A</li>
+          <li><b>Telepon:</b> (031) 5923769</li>
+          <li><b>Email:</b> info@smp-ipiems.sch.id</li>
+          <li><b>NPSN / NSS:</b> <span class="ph">[NPSN sekolah]</span></li>
+          <li><b>Tahun berdiri:</b> <span class="ph">[tahun berdiri resmi]</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+  <article class="card" style="margin-top:16px">
+    <h3>Misi Sekolah</h3>
+    <ol style="color:var(--muted);margin:.4rem 0;padding-left:1.3rem">
+      <li>Menumbuhkan penghayatan dan pengamalan terhadap ajaran agama yang dianut dan juga budaya bangsa sehingga menjadi sumber kearifan dalam bertindak.</li>
+      <li>Melaksanakan sistem pembelajaran dan bimbingan secara efektif.</li>
+      <li>Mendorong dan membantu siswa untuk mengenali potensi dirinya sehingga dapat berkembang secara optimal.</li>
+      <li>Menumbuhkan semangat belajar dan berkarya secara intensif kepada seluruh warga sekolah.</li>
+      <li>Melibatkan seluruh warga sekolah dalam mengelola dan meningkatkan kualitas pendidikan.</li>
+    </ol>
+  </article>
+  <div class="grid c2" style="margin-top:16px">
+    <article class="card"><h3>🏆 Unggul Prestasi</h3>
+      <p>Mewujudkan proses pembelajaran dan bimbingan yang efektif untuk mengoptimalkan perkembangan seluruh potensi siswa. Mengoptimalkan prestasi akademik dan nonakademik melalui kegiatan olimpiade, riset dan teknologi, ekstrakurikuler, seni, dan olah raga.</p></article>
+    <article class="card"><h3>🕌 Iman dan Taqwa</h3>
+      <p>Memantabkan penghayatan dan pengamalan terhadap ajaran agama yang dianut dalam kehidupan sehari-hari. Mewujudkan sikap dan perilaku yang berkarakter terhadap seluruh warga sekolah.</p></article>
+  </div>
+</section>
+
+<section class="block" id="program">
+  <div class="sec-head"><h2>Program Sekolah</h2>
+    <p>Perkembangan ilmu pengetahuan dan teknologi, globalisasi yang sangat cepat, dan era informasi menuntut sekolah merespons tantangan sekaligus peluang — diwujudkan dalam visi, misi, dan tujuan sekolah.</p>
+    <div class="bar"></div></div>
+  <div class="grid c3">
+    <article class="card"><h3>📚 Pembelajaran Efektif</h3><p>Sistem pembelajaran dan bimbingan yang efektif untuk mengoptimalkan seluruh potensi siswa, akademik maupun nonakademik.</p></article>
+    <article class="card"><h3>🔬 Olimpiade, Riset &amp; Teknologi</h3><p>Pengembangan prestasi melalui olimpiade, riset, dan teknologi, didukung kegiatan ekstrakurikuler, seni, dan olah raga.</p></article>
+    <article class="card"><h3>🌙 Pembinaan Karakter &amp; Keagamaan</h3><p>Penghayatan dan pengamalan ajaran agama dalam keseharian, termasuk ekstrakurikuler Baca Tulis Qur’an dan Banjari.</p></article>
+    <article class="card"><h3>🎯 Pengembangan Potensi Siswa</h3><p>Mendorong dan membantu siswa mengenali potensi dirinya agar berkembang secara optimal.</p></article>
+    <article class="card"><h3>💡 Semangat Belajar &amp; Berkarya</h3><p>Menumbuhkan semangat belajar dan berkarya secara intensif kepada seluruh warga sekolah.</p></article>
+    <article class="card"><h3>⭐ Program Unggulan</h3><p><span class="ph">[Nama program unggulan sekolah — mis. kelas tahfidz / bilingual / digital, bila ada]</span></p></article>
+  </div>
+</section>
+
+<section class="block" id="fasilitas">
+  <div class="sec-head"><h2>Fasilitas</h2><p>Sarana pendukung pembelajaran di lingkungan SMP IPIEMS Surabaya.</p><div class="bar"></div></div>
+  <div class="grid c3">
+    <figure class="photo"><div class="box"><img src="assets/lab-ipa.jpg" alt="Siswa belajar di laboratorium SMP IPIEMS" loading="lazy"></div>
+      <figcaption>Laboratorium<small>Praktikum dan pembelajaran sains siswa.</small></figcaption></figure>
+    <figure class="photo"><div class="box"><img src="assets/rapat-kerja.jpg" alt="Ruang kelas SMP IPIEMS Surabaya" loading="lazy"></div>
+      <figcaption>Ruang Kelas<small>Ruang belajar siswa kelas VII–IX.</small></figcaption></figure>
+    <figure class="photo"><div class="box"><img src="assets/pameran-karya.jpg" alt="Pameran karya siswa SMP IPIEMS" loading="lazy"></div>
+      <figcaption>Pameran Karya Siswa<small>Display hasil riset dan karya siswa.</small></figcaption></figure>
+    <article class="card"><h3>🏀 Lapangan Olahraga</h3><p>Lapangan sekolah untuk kegiatan olahraga dan upacara. <span class="ph">[foto lapangan]</span></p></article>
+    <article class="card"><h3>📖 Perpustakaan</h3><p><span class="ph">[Keterangan &amp; foto perpustakaan]</span></p></article>
+    <article class="card"><h3>🕌 Musholla</h3><p><span class="ph">[Keterangan &amp; foto musholla]</span></p></article>
+    <article class="card"><h3>💻 Laboratorium Komputer</h3><p><span class="ph">[Keterangan &amp; foto lab komputer, bila ada]</span></p></article>
+    <article class="card"><h3>🏥 UKS</h3><p><span class="ph">[Keterangan &amp; foto UKS]</span></p></article>
+    <article class="card"><h3>🍽️ Kantin Sehat</h3><p><span class="ph">[Keterangan &amp; foto kantin]</span></p></article>
+  </div>
+</section>
+
+<section class="block" id="ekskul">
+  <div class="sec-head"><h2>Ekstrakurikuler</h2>
+    <p>“Asah kemampuan yang kamu suka dan asah bakatmu di SMP IPIEMS!”</p><div class="bar"></div></div>
+  <div class="grid c3">
+    <figure class="photo"><div class="box"><img src="assets/pramuka-lapangan.jpg" alt="Pramuka SMP IPIEMS" loading="lazy"></div><figcaption>Pramuka – PMR</figcaption></figure>
+    <figure class="photo"><div class="box"><img src="assets/paskib-trofi.jpg" alt="Paskibra SMP IPIEMS dengan trofi kejuaraan" loading="lazy"></div><figcaption>Paskibra</figcaption></figure>
+    <figure class="photo"><div class="box"><img src="assets/tari-adat.jpg" alt="Seni tari SMP IPIEMS" loading="lazy"></div><figcaption>Seni Tari</figcaption></figure>
+    <figure class="photo"><div class="box"><img src="assets/silat.jpg" alt="Latihan silat SMP IPIEMS" loading="lazy"></div><figcaption>Silat</figcaption></figure>
+    <figure class="photo"><div class="box"><img src="assets/banjari.jpg" alt="Banjari SMP IPIEMS" loading="lazy"></div><figcaption>Banjari</figcaption></figure>
+    <figure class="photo"><div class="box"><img src="assets/tari.jpg" alt="Kegiatan seni siswa SMP IPIEMS" loading="lazy"></div><figcaption>Seni &amp; Budaya</figcaption></figure>
+    <article class="card"><h3>⚽ Futsal</h3><p><span class="ph">[foto &amp; jadwal latihan futsal]</span></p></article>
+    <article class="card"><h3>♟️ Catur</h3><p><span class="ph">[foto &amp; jadwal latihan catur]</span></p></article>
+    <article class="card"><h3>📖 Baca Tulis Qur’an</h3><p><span class="ph">[foto &amp; jadwal BTQ]</span></p></article>
+  </div>
+</section>
+
+<section class="block" id="berita">
+  <div class="sec-head"><h2>Berita &amp; Pengumuman</h2><div class="bar"></div></div>
+  <div class="grid c3" id="newsGrid"></div>
+</section>
+
+<section class="block" id="galeri">
+  <div class="sec-head"><h2>Galeri Kegiatan</h2><p>Klik foto untuk melihat ukuran penuh — foto ditampilkan utuh, tidak terpotong.</p><div class="bar"></div></div>
+  <div class="grid c3 galeri" id="galGrid"></div>
+</section>
+</main>
+
+<main class="wrap">
+<section class="block" id="ppdb">
+  <div class="sec-head"><h2>PPDB / SPMB Tahun Ajaran 2026/2027</h2>
+    <p>Sistem Penerimaan Murid Baru SMP IPIEMS Surabaya. Pendaftaran dibuka <b>Januari – Juli 2026</b>. Layanan Sekretariat SPMB buka <b>setiap hari pukul 08.00–15.00 WIB</b> di SMP IPIEMS Surabaya.</p>
+    <div class="bar"></div></div>
+
+  <div class="grid c3">
+    <article class="card"><h3>🌊 Gelombang 1</h3>
+      <p><b>Januari – Maret 2026</b></p>
+      <p>Program Subsidi SPP: <b>subsidi 50% selama 1 semester</b>.</p></article>
+    <article class="card"><h3>🌊 Gelombang 2</h3>
+      <p><b>April – Juli 2026</b></p>
+      <p>Program Subsidi SPP: <b>subsidi Rp50.000 selama 1 tahun</b>.</p></article>
+    <article class="card"><h3>📞 Contact Person SPMB</h3>
+      <p>
+        <a class="telp" href="https://wa.me/6282143473796" target="_blank" rel="noopener">0821 4347 3796</a><br>
+        <a class="telp" href="https://wa.me/6281559715080" target="_blank" rel="noopener">0815 5971 5080</a><br>
+        <a class="telp" href="https://wa.me/6283831335366" target="_blank" rel="noopener">0838 3133 5366</a><br>
+        Telepon sekolah: (031) 5923769
+      </p></article>
+  </div>
+
+  <div class="grid c2" style="margin-top:16px">
+    <article class="card"><h3>📋 Syarat Pendaftaran</h3>
+      <ul>
+        <li>Fotokopi ijazah SD/MI</li>
+        <li>Fotokopi Akta Kelahiran</li>
+        <li>Fotokopi Kartu Keluarga (KK)</li>
+        <li>Pas foto berwarna 3×4 (2 lembar)</li>
+        <li>Surat Keterangan Lulus</li>
+        <li>Formulir pendaftaran yang telah diisi</li>
+      </ul>
+      <p><b>Alur:</b> isi formulir → serahkan berkas ke Sekretariat SPMB → verifikasi panitia → pengumuman &amp; daftar ulang. <span class="ph">[tanggal pengumuman &amp; daftar ulang]</span></p>
+      <p>Biaya pendaftaran &amp; SPP: <span class="ph">[rincian biaya resmi dari sekolah]</span></p>
+    </article>
+    <figure class="photo poster"><img src="assets/poster-spmb.jpg" alt="Poster SPMB SMP IPIEMS Surabaya 2026/2027" loading="lazy">
+      <figcaption>Poster SPMB 2026/2027<small>Klik galeri untuk brosur lengkap.</small></figcaption></figure>
+  </div>
+
+  <article class="card" style="margin-top:16px" id="formPpdbCard">
+    <h3>📝 Formulir Pendaftaran Online</h3>
+    <div class="alert warn" id="ppdbStatus" role="status"></div>
+    <form id="ppdbForm" autocomplete="off" novalidate>
+      <div class="row">
+        <div><label class="f" for="fNama">Nama lengkap siswa *</label>
+          <input type="text" id="fNama" required maxlength="100" placeholder="Nama sesuai akta kelahiran"></div>
+        <div><label class="f" for="fAsal">Asal sekolah (SD/MI) *</label>
+          <input type="text" id="fAsal" required maxlength="120" placeholder="Nama SD/MI asal"></div>
+      </div>
+      <div class="row">
+        <div><label class="f" for="fOrtu">Nama orang tua / wali *</label>
+          <input type="text" id="fOrtu" required maxlength="100"></div>
+        <div><label class="f" for="fWa">Nomor WhatsApp aktif *</label>
+          <input type="tel" id="fWa" required maxlength="20" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+      </div>
+      <div class="row">
+        <div><label class="f" for="fEmail">Email</label>
+          <input type="email" id="fEmail" maxlength="120" placeholder="nama@email.com"></div>
+        <div><label class="f" for="fGel">Jalur / Gelombang *</label>
+          <select id="fGel" required>
+            <option value="">— pilih gelombang —</option>
+            <option>Gelombang 1 (Januari–Maret)</option>
+            <option>Gelombang 2 (April–Juli)</option>
+          </select></div>
+      </div>
+      <p style="color:var(--muted);font-size:.92rem">
+        🔒 Data formulir ini <b>tidak ditampilkan ke publik</b> dan tidak disimpan di perangkat Anda.
+        Dokumen sensitif (KK, akta kelahiran, ijazah) <b>tidak diunggah lewat halaman ini</b> —
+        serahkan langsung ke Sekretariat SPMB, atau unggah hanya melalui tautan privat resmi sekolah setelah backend aktif.
+      </p>
+      <button class="btn" type="submit" id="ppdbSubmit">Kirim Pendaftaran</button>
+      <a class="btn blue" href="https://wa.me/6282143473796?text=Assalamualaikum%2C%20saya%20ingin%20mendaftar%20SPMB%20SMP%20IPIEMS%20Surabaya." target="_blank" rel="noopener">💬 Daftar via WhatsApp Panitia</a>
+      <div id="ppdbResult" style="margin-top:1rem"></div>
+    </form>
+    <details style="margin-top:1rem">
+      <summary style="font-weight:700;cursor:pointer;min-height:40px">ℹ️ Untuk admin sekolah: skema backend PPDB (Supabase)</summary>
+      <p style="color:var(--muted);font-size:.94rem">
+        Tabel <code>ppdb_pendaftar</code> (id, kode_daftar, nama_siswa, asal_sekolah, nama_wali, no_wa, email, gelombang, status, created_at)
+        dengan Row Level Security: publik (anon) hanya boleh <b>INSERT</b>, tidak bisa SELECT/UPDATE/DELETE.
+        Admin melihat data hanya lewat login Supabase Auth (bukan PIN lokal website).
+        Dokumen disimpan di bucket <b>privat</b> <code>ppdb-dokumen</code>, diakses admin dengan signed URL berjangka pendek.
+        SQL lengkap ada di file <code>supabase-schema.sql</code> pada paket website ini.
+      </p>
+    </details>
+  </article>
+</section>
+
+<section class="block kontak" id="kontak">
+  <div class="sec-head"><h2>Kontak Sekolah</h2><div class="bar"></div></div>
+  <div class="grid c3">
+    <article class="card"><h3>📍 Alamat</h3>
+      <p>SMP IPIEMS Surabaya<br>Jl. Raya Menur No. 125, Surabaya, Jawa Timur</p>
+      <p><a class="btn blue" href="https://www.google.com/maps/search/?api=1&amp;query=SMP+IPIEMS+Surabaya+Jl.+Raya+Menur+125" target="_blank" rel="noopener">🗺️ Buka di Google Maps</a></p></article>
+    <article class="card"><h3>📞 Telepon &amp; WhatsApp</h3>
+      <p>Telepon: <a class="telp" href="tel:+62315923769">(031) 5923769</a><br>
+      WA SPMB: <a class="telp" href="https://wa.me/6282143473796" target="_blank" rel="noopener">0821 4347 3796</a><br>
+      WA: <a class="telp" href="https://wa.me/6281559715080" target="_blank" rel="noopener">0815 5971 5080</a><br>
+      WA: <a class="telp" href="https://wa.me/6283831335366" target="_blank" rel="noopener">0838 3133 5366</a></p>
+      <p>Layanan SPMB setiap hari 08.00–15.00 WIB.<br>Jam layanan TU: <span class="ph">[jam layanan TU]</span></p></article>
+    <article class="card"><h3>🌐 Email &amp; Media Sosial</h3>
+      <p>Email: <a href="mailto:info@smp-ipiems.sch.id">info@smp-ipiems.sch.id</a><br>
+      Instagram: <a href="https://www.instagram.com/ipiems_smp" target="_blank" rel="noopener">@ipiems_smp</a><br>
+      TikTok: <a href="https://www.tiktok.com/@smpipiemssby" target="_blank" rel="noopener">@smpipiemssby</a><br>
+      Website: smp-ipiems.sch.id</p></article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>SMP IPIEMS Surabaya</h3>
+        <p>Satukan Hati Gapai Prestasi.<br>Jl. Raya Menur No. 125, Surabaya · Terakreditasi A</p>
+      </div>
+      <div><h3>Menu</h3>
+        <p><a href="#profil">Profil</a> · <a href="#program">Program</a> · <a href="#fasilitas">Fasilitas</a><br>
+        <a href="#ekskul">Ekstrakurikuler</a> · <a href="#berita">Berita</a> · <a href="#ppdb">PPDB/SPMB</a> · <a href="#kontak">Kontak</a></p></div>
+      <div><h3>Hubungi Kami</h3>
+        <p>(031) 5923769<br><a href="mailto:info@smp-ipiems.sch.id">info@smp-ipiems.sch.id</a><br>
+        IG <a href="https://www.instagram.com/ipiems_smp" target="_blank" rel="noopener">@ipiems_smp</a></p>
+        <p><button class="small-btn" id="adminOpen" type="button">🔐 Admin Website</button></p></div>
+    </div>
+    <div class="copy">© <span id="tahun"></span> SMP IPIEMS Surabaya — Satukan Hati Gapai Prestasi</div>
+  </div>
+</footer>
+
+<button class="chat-fab" id="chatFab" type="button" aria-label="Tanya Sekolah"><span aria-hidden="true">💬</span> <span class="fab-txt">Tanya Sekolah</span></button>
+<div class="chatbox" id="chatBox" role="dialog" aria-label="Chatbot SMP IPIEMS">
+  <div class="chat-head"><span>💬 Tanya Sekolah — SMP IPIEMS</span><button id="chatClose" aria-label="Tutup chat">✕</button></div>
+  <div class="chat-log" id="chatLog"></div>
+  <div class="chips" id="chatChips"></div>
+  <form class="chat-in" id="chatForm">
+    <input type="text" id="chatInput" placeholder="Tulis pertanyaan…" autocomplete="off" aria-label="Tulis pertanyaan">
+    <button type="submit">Kirim</button>
+  </form>
+</div>
+
+<div class="overlay" id="lightbox"><div style="max-width:920px;width:100%">
+  <button class="x" data-close aria-label="Tutup">✕</button>
+  <div class="lightbox"><img id="lbImg" alt=""><p id="lbCap"></p></div>
+</div></div>
+
+<div class="overlay" id="adminOverlay"><div class="dialog">
+  <button class="x" data-close aria-label="Tutup">✕</button>
+  <div id="adminLogin">
+    <h3>🔐 Admin Website</h3>
+    <p style="color:var(--muted)">Masukkan PIN admin untuk mengelola berita, galeri, dan teks pengumuman.</p>
+    <label class="f" for="pinInput">PIN Admin</label>
+    <input type="password" id="pinInput" inputmode="numeric" maxlength="12" placeholder="••••••">
+    <p id="pinErr" style="color:var(--red);font-weight:700"></p>
+    <button class="btn blue" id="pinBtn" type="button">Masuk</button>
+  </div>
+  <div id="adminPanel" style="display:none">
+    <h3>🛠️ Panel Admin — Mode Lokal</h3>
+    <div class="alert warn">⚠️ <b>Mode lokal:</b> perubahan berita/galeri/teks hanya tersimpan di browser perangkat ini (localStorage), belum tampil untuk semua pengunjung. Agar tampil untuk semua orang, sambungkan database online (Supabase) atau perbarui file website lalu deploy ulang.
+    PIN ini <b>bukan</b> untuk melihat data pendaftar PPDB — data PPDB hanya bisa diakses admin lewat login online (Supabase Auth) setelah backend terpasang.</div>
+    <div class="tabs">
+      <button type="button" data-tab="berita" class="on">Berita</button>
+      <button type="button" data-tab="galeri">Galeri</button>
+      <button type="button" data-tab="teks">Teks</button>
+      <button type="button" data-tab="data">Data</button>
+    </div>
+    <div data-pane="berita">
+      <label class="f">Judul berita</label><input type="text" id="nJudul" maxlength="140">
+      <label class="f">Tanggal</label><input type="date" id="nTanggal">
+      <label class="f">Isi ringkas</label><textarea id="nIsi" maxlength="800"></textarea>
+      <label class="f">URL foto (opsional)</label><input type="url" id="nFoto" placeholder="https://…">
+      <p><button class="btn" id="nAdd" type="button">➕ Tambah Berita</button></p>
+      <div id="nList"></div>
+    </div>
+    <div data-pane="galeri" style="display:none">
+      <label class="f">Judul foto</label><input type="text" id="gJudul" maxlength="100">
+      <label class="f">URL foto</label><input type="url" id="gUrl" placeholder="https://…">
+      <label class="f">atau unggah dari perangkat (diperkecil otomatis)</label>
+      <input type="file" id="gFile" accept="image/*">
+      <p><button class="btn" id="gAdd" type="button">➕ Tambah Foto</button></p>
+      <div id="gList"></div>
+    </div>
+    <div data-pane="teks" style="display:none">
+      <label class="f">Teks berjalan (running text)</label>
+      <textarea id="tTicker" maxlength="600"></textarea>
+      <p><button class="btn" id="tSave" type="button">💾 Simpan Teks</button></p>
+      <label class="f">Ganti PIN admin</label>
+      <input type="password" id="pinNew" inputmode="numeric" maxlength="12" placeholder="PIN baru (min. 4 angka)">
+      <p><button class="small-btn" id="pinChange" type="button">Ganti PIN</button></p>
+    </div>
+    <div data-pane="data" style="display:none">
+      <p style="color:var(--muted)">Unduh cadangan isi website (berita, galeri, teks) atau pulihkan dari file cadangan.</p>
+      <p><button class="small-btn" id="expBtn" type="button">⬇️ Unduh Cadangan (JSON)</button>
+      <label class="small-btn" style="display:inline-flex;align-items:center;cursor:pointer">⬆️ Pulihkan Cadangan
+        <input type="file" id="impFile" accept="application/json" style="display:none"></label></p>
+      <p><button class="small-btn danger" id="resetBtn" type="button">↩️ Kembalikan Isi Awal</button>
+      <button class="small-btn" id="logoutBtn" type="button">Keluar Admin</button></p>
+    </div>
+  </div>
+</div></div>
+
+<script>
+"use strict";
+/* ============ KONFIGURASI BACKEND PPDB (Supabase) ============
+   Diisi lewat file config.js setelah project Supabase dibuat &
+   supabase-schema.sql dijalankan. Selama kosong, formulir TIDAK
+   menerima pendaftaran resmi. */
+var PPDB_BACKEND = { supabaseUrl:"", supabaseAnonKey:"", table:"ppdb_pendaftar" };
+/* Muat config.js (paket deploy) bila ada; bila tidak ada, backend dianggap belum terpasang. */
+var ppdbConfigReady = new Promise(function(resolve){
+  var done=false; function fin(){ if(!done){ done=true; resolve(); } }
+  try{
+    if(!/(sch\.id|vercel\.app|github\.io|localhost|127\.0\.0\.1)$/.test(location.hostname)){ fin(); return; }
+    var s=document.createElement("script"); s.src="config.js";
+    s.onload=function(){ var c=window.SMP_IPIEMS_CONFIG||{};
+      PPDB_BACKEND.supabaseUrl=c.supabaseUrl||""; PPDB_BACKEND.supabaseAnonKey=c.supabaseAnonKey||""; fin(); };
+    s.onerror=fin; document.head.appendChild(s); setTimeout(fin,1500);
+  }catch(e){ fin(); }
+});
+var ADMIN_PIN_AWAL = "125125";
+
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+/* ---------- Jam & tanggal live WIB ---------- */
+function tickJam(){
+  try{
+    var f = new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",weekday:"long",
+      day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+    $("#jam").textContent = f.format(new Date()).replace(/\./g,":") + " WIB";
+  }catch(e){ $("#jam").textContent = new Date().toLocaleString("id-ID") + " WIB"; }
+}
+tickJam(); setInterval(tickJam,1000);
+$("#tahun").textContent = new Date().getFullYear();
+
+/* ---------- Menu HP ---------- */
+$("#burger").addEventListener("click",function(){ $("#nav").classList.toggle("open"); });
+$$("#nav a").forEach(function(a){ a.addEventListener("click",function(){ $("#nav").classList.remove("open"); }); });
+$("#sambutanBtn").addEventListener("click",function(){
+  var s=$("#sambutan"); s.classList.toggle("open");
+  this.textContent = s.classList.contains("open") ? "Tutup" : "Baca selengkapnya";
+});
+
+/* ---------- Data awal (dari web & brosur resmi sekolah) ---------- */
+var DEFAULTS = {
+  ticker: "Selamat datang di website SMP IPIEMS Surabaya — Satukan Hati Gapai Prestasi  •  SPMB Tahun Ajaran 2026/2027 dibuka Januari–Juli 2026  •  Gelombang 1 (Jan–Mar): subsidi SPP 50% selama 1 semester  •  Gelombang 2 (Apr–Jul): subsidi Rp50.000 selama 1 tahun  •  Layanan Sekretariat SPMB setiap hari 08.00–15.00 WIB  •  Info: 0821 4347 3796 / (031) 5923769  •  Instagram @ipiems_smp",
+  berita: [
+    {judul:"SPMB SMP IPIEMS Surabaya 2026/2027 Dibuka", tanggal:"2026-01-01", foto:"assets/poster-spmb.jpg",
+     isi:"Pendaftaran murid baru dibuka Januari–Juli 2026. Gelombang 1 (Jan–Mar) mendapat subsidi SPP 50% selama 1 semester, Gelombang 2 (Apr–Jul) subsidi Rp50.000 selama 1 tahun. Layanan sekretariat setiap hari 08.00–15.00 WIB."},
+    {judul:"Paskibra SMP IPIEMS Raih Deretan Trofi", tanggal:"2024-01-01", foto:"assets/paskib-trofi.jpg",
+     isi:"Tim Paskibra SMP IPIEMS Surabaya tampil membanggakan dengan deretan trofi kejuaraan. [Lengkapi nama lomba, tanggal, dan peringkat resmi dari sekolah.]"},
+    {judul:"Pisah Kenang Siswa SMP IPIEMS Surabaya", tanggal:"2026-06-24", foto:"assets/pisah-kenang.jpg",
+     isi:"Momen pisah kenang siswa SMP IPIEMS Surabaya bersama bapak/ibu guru. [Lengkapi keterangan acara dari sekolah.]"}
+  ],
+  galeri: [
+    {judul:"Paskibra & Trofi Kejuaraan", foto:"assets/paskib-trofi.jpg"},
+    {judul:"Pramuka SMP IPIEMS", foto:"assets/pramuka-lapangan.jpg"},
+    {judul:"SMP IPIEMS Bersholawat", foto:"assets/bersholawat.jpg"},
+    {judul:"Pisah Kenang", foto:"assets/pisah-kenang.jpg"},
+    {judul:"Purnasiswa SMP IPIEMS", foto:"assets/purnasiswa.jpg"},
+    {judul:"Seni Tari Adat", foto:"assets/tari-adat.jpg"},
+    {judul:"Latihan Silat", foto:"assets/silat.jpg"},
+    {judul:"Banjari", foto:"assets/banjari.jpg"},
+    {judul:"Laboratorium", foto:"assets/lab-ipa.jpg"},
+    {judul:"Brosur SPMB 2026/2027", foto:"assets/brosur-spmb.jpg"},
+    {judul:"Layanan SPMB Setiap Hari", foto:"assets/layanan-spmb.jpg"},
+    {judul:"Latihan Pramuka", foto:"assets/pramuka-tongkat.jpg"}
+  ]
+};
+var SLIDES = [
+  {foto:"assets/paskib-trofi.jpg", cap:"Paskibra SMP IPIEMS — Satukan Hati Gapai Prestasi"},
+  {foto:"assets/pramuka-lapangan.jpg", cap:"Pramuka SMP IPIEMS Surabaya"},
+  {foto:"assets/bersholawat.jpg", cap:"SMP IPIEMS Bersholawat"},
+  {foto:"assets/pisah-kenang.jpg", cap:"Pisah Kenang Siswa SMP IPIEMS"},
+  {foto:"assets/tari-adat.jpg", cap:"Seni Tari — Ekstrakurikuler SMP IPIEMS"},
+  {foto:"assets/purnasiswa.jpg", cap:"Purnasiswa SMP IPIEMS Surabaya"}
+];
+
+/* ---------- Penyimpanan lokal (berita/galeri/teks saja) ---------- */
+var LS_KEY="smp-ipiems-site-v1";
+function loadData(){
+  try{ var d=JSON.parse(localStorage.getItem(LS_KEY)||"null");
+    if(d && d.berita && d.galeri) return d; }catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULTS));
+}
+function saveData(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(DATA)); }catch(e){
+  alert2("Penyimpanan browser penuh. Hapus foto galeri yang besar lalu coba lagi."); } }
+var DATA = loadData();
+function alert2(m){ var d=document.createElement("div"); d.className="alert warn"; d.textContent=m;
+  document.body.appendChild(d); d.style.cssText="position:fixed;left:12px;right:12px;bottom:90px;z-index:99";
+  setTimeout(function(){ d.remove(); },4500); }
+
+/* ---------- Running text ---------- */
+function renderTicker(){
+  var t = esc(DATA.ticker||DEFAULTS.ticker);
+  $("#tickerTrack").innerHTML = "<span>"+t+"&nbsp;&nbsp;•&nbsp;&nbsp;</span><span>"+t+"&nbsp;&nbsp;•&nbsp;&nbsp;</span>";
+}
+
+/* ---------- Slider foto utuh ---------- */
+var cur=0, timer=null;
+function renderSlider(){
+  var h="";
+  SLIDES.forEach(function(s,i){
+    h+='<figure class="slide'+(i===0?" on":"")+'" style="margin:0"><div class="frame">'
+      +'<img class="blur" src="'+s.foto+'" alt="" aria-hidden="true">'
+      +'<img class="main" src="'+s.foto+'" alt="'+esc(s.cap)+'">'
+      +'</div><figcaption>'+esc(s.cap)+'</figcaption></figure>';
+  });
+  h+='<button class="snav prev" aria-label="Foto sebelumnya">‹</button>'
+    +'<button class="snav next" aria-label="Foto berikutnya">›</button><div class="dots">'
+    +SLIDES.map(function(_,i){return '<button data-i="'+i+'" aria-label="Foto '+(i+1)+'"'+(i===0?' class="on"':"")+'></button>';}).join("")
+    +'</div>';
+  $("#slider").innerHTML=h;
+  $("#slider .prev").addEventListener("click",function(){ go(cur-1); restart(); });
+  $("#slider .next").addEventListener("click",function(){ go(cur+1); restart(); });
+  $$("#slider .dots button").forEach(function(b){
+    b.addEventListener("click",function(){ go(+b.dataset.i); restart(); }); });
+  var x0=null, el=$("#slider");
+  el.addEventListener("touchstart",function(e){ x0=e.touches[0].clientX; },{passive:true});
+  el.addEventListener("touchend",function(e){ if(x0===null)return;
+    var dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>40){ go(cur+(dx<0?1:-1)); restart(); } x0=null; },{passive:true});
+  restart();
+}
+function go(i){
+  cur=(i+SLIDES.length)%SLIDES.length;
+  $$("#slider .slide").forEach(function(s,j){ s.classList.toggle("on",j===cur); });
+  $$("#slider .dots button").forEach(function(b,j){ b.classList.toggle("on",j===cur); });
+}
+function restart(){ clearInterval(timer); timer=setInterval(function(){ go(cur+1); },5200); }
+
+/* ---------- Berita & galeri ---------- */
+function fmtTgl(t){ if(!t) return "";
+  try{ return new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"long",year:"numeric"})
+    .format(new Date(t+"T00:00:00")); }catch(e){ return t; } }
+function renderBerita(){
+  $("#newsGrid").innerHTML = DATA.berita.length ? DATA.berita.map(function(n){
+    return '<article class="card news-card">'
+      +(n.foto?'<img src="'+esc(n.foto)+'" alt="'+esc(n.judul)+'" loading="lazy">':"")
+      +'<p class="date">'+esc(fmtTgl(n.tanggal))+'</p><h3>'+esc(n.judul)+'</h3><p>'+esc(n.isi)+'</p></article>';
+  }).join("") : '<p>Belum ada berita. <span class="ph">[Berita sekolah]</span></p>';
+}
+function renderGaleri(){
+  $("#galGrid").innerHTML = DATA.galeri.map(function(g,i){
+    return '<figure class="photo"><div class="box" data-gal="'+i+'" role="button" tabindex="0" aria-label="Lihat foto '+esc(g.judul)+'">'
+      +'<img src="'+esc(g.foto)+'" alt="'+esc(g.judul)+'" loading="lazy"></div>'
+      +'<figcaption>'+esc(g.judul)+'</figcaption></figure>';
+  }).join("");
+  $$("[data-gal]").forEach(function(el){
+    function open(){ var g=DATA.galeri[+el.dataset.gal];
+      $("#lbImg").src=g.foto; $("#lbImg").alt=g.judul; $("#lbCap").textContent=g.judul;
+      $("#lightbox").classList.add("open"); }
+    el.addEventListener("click",open);
+    el.addEventListener("keydown",function(e){ if(e.key==="Enter") open(); });
+  });
+}
+function renderAll(){ renderTicker(); renderBerita(); renderGaleri(); }
+
+/* ---------- Overlay umum ---------- */
+$$(".overlay").forEach(function(o){
+  o.addEventListener("click",function(e){
+    if(e.target===o || e.target.hasAttribute("data-close")) o.classList.remove("open"); });
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape") $$(".overlay.open").forEach(function(o){ o.classList.remove("open"); }); });
+
+/* ---------- PPDB aman ---------- */
+function backendSiap(){ return !!(PPDB_BACKEND.supabaseUrl && PPDB_BACKEND.supabaseAnonKey); }
+function renderPpdbStatus(){
+  var st=$("#ppdbStatus");
+  if(backendSiap()){
+    st.className="alert ok";
+    st.innerHTML="✅ <b>Pendaftaran online aktif.</b> Data terkirim ke server sekolah dan hanya dapat dilihat admin PPDB yang login. Data Anda tidak ditampilkan ke publik.";
+  }else{
+    st.className="alert warn";
+    st.innerHTML="⚠️ <b>Backend PPDB belum terpasang — formulir ini belum menerima pendaftaran resmi.</b> "
+      +"Untuk mendaftar sekarang, hubungi panitia SPMB via WhatsApp <b>0821 4347 3796</b> atau datang ke Sekretariat SPMB "
+      +"setiap hari 08.00–15.00 WIB di Jl. Raya Menur No. 125 Surabaya. Formulir di bawah hanya pratinjau tampilan.";
+  }
+}
+renderPpdbStatus(); ppdbConfigReady.then(renderPpdbStatus);
+$("#ppdbForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var nama=$("#fNama").value.trim(), asal=$("#fAsal").value.trim(), ortu=$("#fOrtu").value.trim(),
+      wa=$("#fWa").value.trim(), email=$("#fEmail").value.trim(), gel=$("#fGel").value;
+  var res=$("#ppdbResult");
+  if(!nama||!asal||!ortu||!wa||!gel){
+    res.innerHTML='<div class="alert warn">Mohon lengkapi kolom bertanda *.</div>'; return; }
+  if(!/^(\+?62|0)8\d{7,13}$/.test(wa.replace(/[\s-]/g,""))){
+    res.innerHTML='<div class="alert warn">Nomor WhatsApp belum valid. Contoh: 081234567890.</div>'; return; }
+  if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    res.innerHTML='<div class="alert warn">Alamat email belum valid.</div>'; return; }
+  if(!backendSiap()){
+    res.innerHTML='<div class="alert warn">⚠️ <b>Belum terkirim.</b> Backend PPDB belum terpasang, jadi data Anda <b>tidak disimpan</b> di mana pun. '
+      +'Silakan daftar melalui WhatsApp panitia <a href="https://wa.me/6282143473796" target="_blank" rel="noopener"><b>0821 4347 3796</b></a> '
+      +'atau datang langsung ke sekolah. Terima kasih.</div>';
+    return;
+  }
+  var btn=$("#ppdbSubmit"); btn.disabled=true; btn.textContent="Mengirim…";
+  fetch(PPDB_BACKEND.supabaseUrl.replace(/\/$/,"")+"/rest/v1/"+PPDB_BACKEND.table,{
+    method:"POST",
+    headers:{ "apikey":PPDB_BACKEND.supabaseAnonKey,
+      "Authorization":"Bearer "+PPDB_BACKEND.supabaseAnonKey,
+      "Content-Type":"application/json","Prefer":"return=minimal" },
+    body:JSON.stringify({nama_siswa:nama,asal_sekolah:asal,nama_wali:ortu,
+      no_wa:wa,email:email||null,gelombang:gel})
+  }).then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    res.innerHTML='<div class="alert ok">✅ <b>Pendaftaran terkirim.</b> Panitia SPMB akan menghubungi nomor WhatsApp Anda. '
+      +'Berkas (KK, akta, ijazah) serahkan langsung ke Sekretariat SPMB.</div>';
+    e.target.reset();
+  }).catch(function(){
+    res.innerHTML='<div class="alert warn">❌ Pengiriman gagal. Coba lagi, atau hubungi panitia via WhatsApp 0821 4347 3796.</div>';
+  }).finally(function(){ btn.disabled=false; btn.textContent="Kirim Pendaftaran"; });
+});
+
+/* ---------- Chatbot sekolah ---------- */
+var FAQ=[
+ {k:["ppdb","spmb","daftar","pendaftaran","masuk sekolah","gelombang"],
+  a:"SPMB SMP IPIEMS 2026/2027 dibuka Januari–Juli 2026.\n• Gelombang 1 (Jan–Mar): subsidi SPP 50% selama 1 semester.\n• Gelombang 2 (Apr–Jul): subsidi Rp50.000 selama 1 tahun.\nLayanan sekretariat setiap hari 08.00–15.00 WIB. Info: WA 0821 4347 3796."},
+ {k:["syarat","berkas","dokumen","kk","akta","ijazah"],
+  a:"Syarat pendaftaran:\n• Fotokopi ijazah SD/MI\n• Fotokopi Akta Kelahiran\n• Fotokopi Kartu Keluarga\n• Pas foto 3×4 (2 lembar)\n• Surat Keterangan Lulus\n• Formulir pendaftaran terisi\nBerkas diserahkan langsung ke Sekretariat SPMB ya."},
+ {k:["biaya","spp","subsidi","bayar","harga"],
+  a:"Ada program subsidi SPP: Gelombang 1 subsidi 50% selama 1 semester, Gelombang 2 subsidi Rp50.000 selama 1 tahun. Rincian biaya resmi silakan tanyakan ke panitia: WA 0821 4347 3796 / (031) 5923769."},
+ {k:["alamat","lokasi","dimana","di mana","menur","maps"],
+  a:"SMP IPIEMS Surabaya beralamat di Jl. Raya Menur No. 125, Surabaya. Buka menu Kontak untuk tautan Google Maps."},
+ {k:["ekskul","ekstrakurikuler","pramuka","paskib","futsal","tari","silat","banjari","catur"],
+  a:"Ekstrakurikuler SMP IPIEMS: Pramuka–PMR, Paskibra, Futsal, Seni Tari, Catur, Silat, Banjari, dan Baca Tulis Qur’an. Lihat fotonya di menu Ekstrakurikuler."},
+ {k:["kontak","telepon","whatsapp","wa","nomor","hubungi","email","instagram","ig","tiktok"],
+  a:"Kontak SMP IPIEMS:\n• Telepon: (031) 5923769\n• WA SPMB: 0821 4347 3796 / 0815 5971 5080 / 0838 3133 5366\n• Email: info@smp-ipiems.sch.id\n• Instagram: @ipiems_smp\n• TikTok: @smpipiemssby"},
+ {k:["jam","buka","layanan","sekretariat"],
+  a:"Layanan Sekretariat SPMB buka setiap hari pukul 08.00–15.00 WIB di SMP IPIEMS Surabaya, Jl. Raya Menur No. 125."},
+ {k:["akreditasi"],
+  a:"SMP IPIEMS Surabaya terakreditasi A."},
+ {k:["visi","misi","motto","slogan"],
+  a:"Slogan: “Satukan Hati Gapai Prestasi”.\nVisi: Unggul dalam kualitas dan berwawasan global berdasarkan iman dan taqwa kepada Tuhan Yang Maha Esa.\nMotto: Terbaik merupakan tujuan, menjadi lebih baik adalah kewajiban."},
+ {k:["kepala sekolah","kepsek"],
+  a:"Sambutan Kepala Sekolah dapat dibaca di menu Profil. Untuk nama dan foto resmi kepala sekolah, silakan konfirmasi ke TU: (031) 5923769."},
+ {k:["halo","hai","assalamualaikum","selamat","pagi","siang","sore","malam"],
+  a:"Wa’alaikumsalam, selamat datang di SMP IPIEMS Surabaya! 😊 Silakan tanya tentang PPDB/SPMB, syarat, biaya, ekstrakurikuler, alamat, atau kontak sekolah."}
+];
+function chatAdd(txt,me){
+  var d=document.createElement("div"); d.className="msg "+(me?"me":"bot"); d.textContent=txt;
+  $("#chatLog").appendChild(d); $("#chatLog").scrollTop=1e9;
+}
+function chatReply(q){
+  var s=q.toLowerCase();
+  for(var i=0;i<FAQ.length;i++)
+    for(var j=0;j<FAQ[i].k.length;j++)
+      if(s.indexOf(FAQ[i].k[j])>-1) return FAQ[i].a;
+  return "Maaf, saya belum bisa menjawab itu. 🙏 Silakan hubungi sekolah: WA 0821 4347 3796, telepon (031) 5923769, atau email info@smp-ipiems.sch.id. Coba tanya: PPDB, syarat, biaya, ekskul, alamat, kontak.";
+}
+var chatStarted=false;
+$("#chatFab").addEventListener("click",function(){
+  $("#chatBox").classList.toggle("open");
+  if(!chatStarted){ chatStarted=true;
+    chatAdd("Assalamu’alaikum! Saya asisten SMP IPIEMS Surabaya. Mau tanya apa? 😊");
+    ["Info PPDB","Syarat pendaftaran","Biaya & subsidi","Ekstrakurikuler","Alamat sekolah","Kontak"].forEach(function(c){
+      var b=document.createElement("button"); b.type="button"; b.textContent=c;
+      b.addEventListener("click",function(){ chatAdd(c,true);
+        setTimeout(function(){ chatAdd(chatReply(c)); },350); });
+      $("#chatChips").appendChild(b);
+    });
+  }
+});
+$("#chatClose").addEventListener("click",function(){ $("#chatBox").classList.remove("open"); });
+$("#chatForm").addEventListener("submit",function(e){
+  e.preventDefault(); var v=$("#chatInput").value.trim(); if(!v)return;
+  chatAdd(v,true); $("#chatInput").value="";
+  setTimeout(function(){ chatAdd(chatReply(v)); },350);
+});
+
+/* ---------- Admin PIN (mode lokal: berita/galeri/teks) ---------- */
+function pinNow(){ try{ return localStorage.getItem("smp-ipiems-pin")||ADMIN_PIN_AWAL; }
+  catch(e){ return ADMIN_PIN_AWAL; } }
+$("#adminOpen").addEventListener("click",function(){ $("#adminOverlay").classList.add("open"); });
+$("#pinBtn").addEventListener("click",function(){
+  if($("#pinInput").value===pinNow()){
+    $("#adminLogin").style.display="none"; $("#adminPanel").style.display="block";
+    $("#pinErr").textContent=""; $("#tTicker").value=DATA.ticker; renderAdminLists();
+  }else $("#pinErr").textContent="PIN salah. Coba lagi.";
+});
+$("#pinInput").addEventListener("keydown",function(e){ if(e.key==="Enter") $("#pinBtn").click(); });
+$$(".tabs button").forEach(function(b){ b.addEventListener("click",function(){
+  $$(".tabs button").forEach(function(x){ x.classList.toggle("on",x===b); });
+  $$("[data-pane]").forEach(function(p){ p.style.display = p.dataset.pane===b.dataset.tab?"block":"none"; });
+});});
+function renderAdminLists(){
+  $("#nList").innerHTML=DATA.berita.map(function(n,i){
+    return '<div class="admin-item"><span><b>'+esc(n.judul)+'</b><br><small>'+esc(fmtTgl(n.tanggal))+'</small></span>'
+      +'<button class="small-btn danger" data-del-news="'+i+'" type="button">Hapus</button></div>'; }).join("");
+  $("#gList").innerHTML=DATA.galeri.map(function(g,i){
+    return '<div class="admin-item"><span><b>'+esc(g.judul)+'</b></span>'
+      +'<button class="small-btn danger" data-del-gal="'+i+'" type="button">Hapus</button></div>'; }).join("");
+  $$("[data-del-news]").forEach(function(b){ b.addEventListener("click",function(){
+    DATA.berita.splice(+b.dataset.delNews,1); saveData(); renderAll(); renderAdminLists(); }); });
+  $$("[data-del-gal]").forEach(function(b){ b.addEventListener("click",function(){
+    DATA.galeri.splice(+b.dataset.delGal,1); saveData(); renderAll(); renderAdminLists(); }); });
+}
+$("#nAdd").addEventListener("click",function(){
+  var j=$("#nJudul").value.trim(); if(!j){ alert2("Judul berita wajib diisi."); return; }
+  DATA.berita.unshift({judul:j,tanggal:$("#nTanggal").value||new Date().toISOString().slice(0,10),
+    isi:$("#nIsi").value.trim(),foto:$("#nFoto").value.trim()});
+  saveData(); renderAll(); renderAdminLists();
+  $("#nJudul").value=$("#nIsi").value=$("#nFoto").value=""; alert2("Berita ditambahkan (mode lokal).");
+});
+var galFileData="";
+$("#gFile").addEventListener("change",function(){
+  var f=this.files[0]; if(!f)return;
+  var img=new Image(), url=URL.createObjectURL(f);
+  img.onload=function(){
+    var scale=Math.min(1,1200/img.width), c=document.createElement("canvas");
+    c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    galFileData=c.toDataURL("image/jpeg",0.8); URL.revokeObjectURL(url);
+    alert2("Foto siap ditambahkan. Klik “Tambah Foto”.");
+  };
+  img.src=url;
+});
+$("#gAdd").addEventListener("click",function(){
+  var foto=galFileData||$("#gUrl").value.trim();
+  if(!foto){ alert2("Isi URL foto atau unggah foto dulu."); return; }
+  DATA.galeri.unshift({judul:$("#gJudul").value.trim()||"Kegiatan SMP IPIEMS",foto:foto});
+  saveData(); renderAll(); renderAdminLists();
+  galFileData=""; $("#gJudul").value=$("#gUrl").value=""; $("#gFile").value="";
+  alert2("Foto ditambahkan (mode lokal).");
+});
+$("#tSave").addEventListener("click",function(){
+  DATA.ticker=$("#tTicker").value.trim()||DEFAULTS.ticker;
+  saveData(); renderTicker(); alert2("Teks berjalan disimpan (mode lokal).");
+});
+$("#pinChange").addEventListener("click",function(){
+  var p=$("#pinNew").value.trim();
+  if(p.length<4){ alert2("PIN baru minimal 4 angka."); return; }
+  try{ localStorage.setItem("smp-ipiems-pin",p); }catch(e){}
+  $("#pinNew").value=""; alert2("PIN admin diganti untuk perangkat ini.");
+});
+$("#expBtn").addEventListener("click",function(){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(DATA,null,2)],{type:"application/json"}));
+  a.download="cadangan-website-smp-ipiems.json"; a.click(); URL.revokeObjectURL(a.href);
+});
+$("#impFile").addEventListener("change",function(){
+  var f=this.files[0]; if(!f)return;
+  f.text().then(function(t){ var d=JSON.parse(t);
+    if(d&&d.berita&&d.galeri){ DATA=d; saveData(); renderAll(); renderAdminLists();
+      $("#tTicker").value=DATA.ticker||""; alert2("Cadangan dipulihkan (mode lokal)."); }
+    else alert2("File cadangan tidak valid.");
+  }).catch(function(){ alert2("File cadangan tidak valid."); });
+});
+$("#resetBtn").addEventListener("click",function(){
+  DATA=JSON.parse(JSON.stringify(DEFAULTS)); saveData(); renderAll(); renderAdminLists();
+  $("#tTicker").value=DATA.ticker; alert2("Isi website dikembalikan ke awal.");
+});
+$("#logoutBtn").addEventListener("click",function(){
+  $("#adminPanel").style.display="none"; $("#adminLogin").style.display="block";
+  $("#pinInput").value=""; $("#adminOverlay").classList.remove("open");
+});
+
+/* ---------- Mulai ---------- */
+renderSlider(); renderAll();
+</script>
+</body>
+</html>
