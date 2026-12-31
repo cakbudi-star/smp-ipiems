@@ -25,6 +25,7 @@ body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica N
 img{max-width:100%} a{color:var(--blue)} h1,h2,h3{line-height:1.25;margin:0 0 .5rem}
 .wrap{max-width:1160px;margin:0 auto;padding:0 16px}
 button,input,select,textarea{font:inherit;min-height:40px}
+button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
 .btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--red);color:#fff;border:0;
   padding:.7rem 1.3rem;border-radius:999px;font-weight:700;text-decoration:none;cursor:pointer;min-height:44px}
 .btn:hover{filter:brightness(1.08)} .btn.blue{background:var(--navy)} .btn.gold{background:var(--gold);color:#3a2a00}
@@ -676,6 +677,10 @@ function saveData(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(DATA)); }ca
 var DATA = loadData();
 var ADMIN_ONLINE=false, ADMIN_SESSION=null, ADMIN_EMAIL="";
 var RECOVERY_MODE=false, RECOVERY_TOKEN="", RECOVERY_REFRESH_TOKEN="";
+/* Tangkap parameter link reset sedini mungkin, sebelum config async
+   selesai dan sebelum hash bisa tertimpa klik anchor/overlay. */
+var RECOVERY_AWAL=String(location.search||"")+"|"+String(location.hash||"");
+var RECOVERY_VERIFIKASI=false;
 function backendBase(){ return PPDB_BACKEND.supabaseUrl.replace(/\/$/,""); }
 function apiFetch(path,opts){
   opts=opts||{}; opts.headers=Object.assign({"apikey":PPDB_BACKEND.supabaseAnonKey,
@@ -980,27 +985,83 @@ function tampilRecovery(pesanError){
   $("#recoveryPass").disabled=kedaluwarsa;
   $("#recoveryPass2").disabled=kedaluwarsa;
   $("#recoveryBtn").disabled=kedaluwarsa;
+  $("#recoveryErr").style.color="";
   $("#recoveryErr").textContent=pesanError||"";
   if(!kedaluwarsa) setTimeout(function(){ $("#recoveryPass").focus(); },50);
 }
+function bacaParamsRecovery(){
+  /* Gabungkan query + hash, versi awal + versi sekarang.
+     Link reset bisa datang sebagai #access_token=...&type=recovery,
+     ?token_hash=...&type=recovery, atau hash yang diawali "#/".
+     Parameter yang terisi menang; yang kosong tidak menimpa. */
+  var hasil={};
+  var sumber=[RECOVERY_AWAL.split("|")[0],RECOVERY_AWAL.split("|").slice(1).join("|"),
+              String(location.search||""),String(location.hash||"")];
+  sumber.forEach(function(s){
+    s=String(s||"").replace(/^[#?]/,"").replace(/^\//,"");
+    var qi=s.indexOf("?");
+    if(qi>=0) s=s.slice(qi+1);
+    if(!s||s.indexOf("=")<0) return;
+    try{
+      new URLSearchParams(s).forEach(function(v,k){ if(v) hasil[k]=v; });
+    }catch(e){}
+  });
+  return hasil;
+}
 function tanganiLinkRecovery(){
-  var hash=String(location.hash||"").replace(/^#/,"");
-  if(!hash) return false;
-  var p;
-  try{ p=new URLSearchParams(hash); }catch(e){ return false; }
-  var type=p.get("type")||"", token=p.get("access_token")||"";
-  var error=p.get("error")||"", errorCode=p.get("error_code")||"";
-  if(type!=="recovery"&&!error&&!errorCode) return false;
-  if(type==="recovery"&&token&&!error){
+  var p=bacaParamsRecovery();
+  var type=p.type||"", token=p.access_token||"", tokenHash=p.token_hash||"";
+  var error=p.error||"", errorCode=p.error_code||"";
+  var linkReset=(type==="recovery"||type==="invite"||token||tokenHash||error||errorCode);
+  if(!linkReset) return false;
+  if(token){
+    /* Token ada = link valid. Jangan vonis kedaluwarsa hanya karena
+       type tidak persis "recovery" atau ada parameter error menyertai;
+       kebenaran token dibuktikan saat submit ke server. */
     RECOVERY_TOKEN=token;
-    RECOVERY_REFRESH_TOKEN=p.get("refresh_token")||"";
+    RECOVERY_REFRESH_TOKEN=p.refresh_token||"";
     tampilRecovery("");
-  }else{
-    RECOVERY_TOKEN=""; RECOVERY_REFRESH_TOKEN="";
-    tampilRecovery("Link reset password sudah kedaluwarsa atau sudah dipakai. Minta link reset baru, lalu buka link paling baru.");
+    return true;
   }
+  if(tokenHash){
+    /* Format token_hash: tukar dulu ke access_token lewat endpoint
+       verify. Selama menunggu tampil form tanpa pesan error merah. */
+    if(RECOVERY_VERIFIKASI) return true;
+    RECOVERY_VERIFIKASI=true;
+    RECOVERY_TOKEN=""; RECOVERY_REFRESH_TOKEN="";
+    tampilRecovery("");
+    $("#recoveryErr").style.color="inherit";
+    $("#recoveryErr").textContent="Memeriksa link reset…";
+    ppdbConfigReady.then(function(){
+      if(!backendSiap()) throw new Error("config");
+      return fetch(backendBase()+"/auth/v1/verify",{method:"POST",
+        headers:{"apikey":PPDB_BACKEND.supabaseAnonKey,"Content-Type":"application/json"},
+        body:JSON.stringify({type:(type==="invite"?"invite":"recovery"),token_hash:tokenHash})});
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(j){
+        if(!r.ok||!j.access_token) throw new Error("verify gagal");
+        return j;
+      });
+    }).then(function(j){
+      RECOVERY_TOKEN=j.access_token;
+      RECOVERY_REFRESH_TOKEN=j.refresh_token||"";
+      $("#recoveryErr").style.color="";
+      tampilRecovery("");
+    }).catch(function(){
+      RECOVERY_TOKEN=""; RECOVERY_REFRESH_TOKEN="";
+      $("#recoveryErr").style.color="";
+      tampilRecovery("Link reset password sudah kedaluwarsa atau sudah dipakai. Minta link reset baru, lalu buka link paling baru.");
+    }).finally(function(){ RECOVERY_VERIFIKASI=false; });
+    return true;
+  }
+  /* Benar-benar tidak ada token/token_hash: baru tampilkan error. */
+  RECOVERY_TOKEN=""; RECOVERY_REFRESH_TOKEN="";
+  tampilRecovery("Link reset password sudah kedaluwarsa atau sudah dipakai. Minta link reset baru, lalu buka link paling baru.");
   return true;
 }
+window.addEventListener("hashchange",function(){
+  if(!RECOVERY_TOKEN) tanganiLinkRecovery();
+});
 $("#recoveryBack").addEventListener("click",function(){
   RECOVERY_MODE=false; RECOVERY_TOKEN=""; RECOVERY_REFRESH_TOKEN="";
   $("#recoveryPass").value=""; $("#recoveryPass2").value=""; $("#recoveryErr").textContent="";
