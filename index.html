@@ -503,6 +503,17 @@ code{background:var(--soft);padding:.1rem .4rem;border-radius:6px;font-size:.88e
     </div>
     <p id="loginLoading" style="color:var(--muted)">Memeriksa mode admin…</p>
   </div>
+  <div id="adminRecovery" style="display:none">
+    <h3>🔑 Buat Password Baru</h3>
+    <p style="color:var(--muted)">Link reset diterima. Buat password admin baru minimal 8 karakter, lalu simpan.</p>
+    <label class="f" for="recoveryPass">Password Baru</label>
+    <input type="password" id="recoveryPass" autocomplete="new-password" minlength="8" placeholder="Minimal 8 karakter">
+    <label class="f" for="recoveryPass2">Ulangi Password Baru</label>
+    <input type="password" id="recoveryPass2" autocomplete="new-password" minlength="8" placeholder="Ulangi password baru">
+    <p id="recoveryErr" style="color:var(--red);font-weight:700"></p>
+    <p><button class="btn blue" id="recoveryBtn" type="button">Simpan Password Baru</button>
+    <button class="small-btn" id="recoveryBack" type="button">Kembali ke Login</button></p>
+  </div>
   <div id="adminPanel" style="display:none">
     <div class="admin-head"><h3 id="adminTitle">🛠️ Panel Admin</h3>
       <button class="small-btn danger" id="logoutTop" type="button">🚪 Keluar Admin</button></div>
@@ -664,6 +675,7 @@ function saveData(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(DATA)); }ca
   alert2("Penyimpanan browser penuh. Hapus foto galeri yang besar lalu coba lagi."); } }
 var DATA = loadData();
 var ADMIN_ONLINE=false, ADMIN_SESSION=null, ADMIN_EMAIL="";
+var RECOVERY_MODE=false, RECOVERY_TOKEN="", RECOVERY_REFRESH_TOKEN="";
 function backendBase(){ return PPDB_BACKEND.supabaseUrl.replace(/\/$/,""); }
 function apiFetch(path,opts){
   opts=opts||{}; opts.headers=Object.assign({"apikey":PPDB_BACKEND.supabaseAnonKey,
@@ -808,7 +820,7 @@ function renderPpdbStatus(){
   }
 }
 renderPpdbStatus();
-ppdbConfigReady.then(function(){ renderPpdbStatus(); muatKontenOnline(); siapkanLoginAdmin(); });
+ppdbConfigReady.then(function(){ renderPpdbStatus(); muatKontenOnline(); tanganiLinkRecovery(); siapkanLoginAdmin(); });
 $("#ppdbForm").addEventListener("submit",function(e){
   e.preventDefault();
   var nama=$("#fNama").value.trim(), asal=$("#fAsal").value.trim(), ortu=$("#fOrtu").value.trim(),
@@ -919,7 +931,8 @@ function ambilSesi(){
   try{ return JSON.parse(sessionStorage.getItem("smp-ipiems-admin")||"null"); }catch(e){ return null; }
 }
 function tampilPanel(){
-  $("#adminLogin").style.display="none"; $("#adminPanel").style.display="block";
+  $("#adminLogin").style.display="none"; $("#adminRecovery").style.display="none";
+  $("#adminPanel").style.display="block";
   $("#adminTitle").textContent = ADMIN_ONLINE ? "🛠️ Panel Admin — Online" : "🛠️ Panel Admin — Mode Lokal";
   $("#adminWho").textContent = ADMIN_ONLINE ? ("Login sebagai "+ADMIN_EMAIL) : "";
   $("#adminModeInfo").className = ADMIN_ONLINE ? "alert ok" : "alert warn";
@@ -934,7 +947,8 @@ function tampilPanel(){
   if(ADMIN_ONLINE) muatPendaftar();
 }
 function tampilLogin(){
-  $("#adminPanel").style.display="none"; $("#adminLogin").style.display="block";
+  $("#adminPanel").style.display="none"; $("#adminRecovery").style.display="none";
+  $("#adminLogin").style.display="block";
   $("#admPass").value=""; $("#pinInput").value="";
 }
 function siapkanLoginAdmin(){
@@ -942,7 +956,7 @@ function siapkanLoginAdmin(){
   if(backendSiap()){
     $("#loginOnline").style.display="block"; $("#loginLocal").style.display="none";
     var sess=ambilSesi();
-    if(sess&&sess.access_token){
+    if(sess&&sess.access_token&&!RECOVERY_MODE){
       ADMIN_SESSION=sess;
       apiFetch("/auth/v1/user").then(function(r){
         if(!r.ok) throw new Error("sesi habis"); return r.json();
@@ -954,9 +968,101 @@ function siapkanLoginAdmin(){
     $("#loginOnline").style.display="none"; $("#loginLocal").style.display="block";
   }
 }
+function bersihkanHashRecovery(){
+  try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+}
+function tampilRecovery(pesanError){
+  RECOVERY_MODE=true;
+  $("#adminLogin").style.display="none"; $("#adminPanel").style.display="none";
+  $("#adminRecovery").style.display="block";
+  $("#adminOverlay").classList.add("open");
+  var kedaluwarsa=!RECOVERY_TOKEN;
+  $("#recoveryPass").disabled=kedaluwarsa;
+  $("#recoveryPass2").disabled=kedaluwarsa;
+  $("#recoveryBtn").disabled=kedaluwarsa;
+  $("#recoveryErr").textContent=pesanError||"";
+  if(!kedaluwarsa) setTimeout(function(){ $("#recoveryPass").focus(); },50);
+}
+function tanganiLinkRecovery(){
+  var hash=String(location.hash||"").replace(/^#/,"");
+  if(!hash) return false;
+  var p;
+  try{ p=new URLSearchParams(hash); }catch(e){ return false; }
+  var type=p.get("type")||"", token=p.get("access_token")||"";
+  var error=p.get("error")||"", errorCode=p.get("error_code")||"";
+  if(type!=="recovery"&&!error&&!errorCode) return false;
+  if(type==="recovery"&&token&&!error){
+    RECOVERY_TOKEN=token;
+    RECOVERY_REFRESH_TOKEN=p.get("refresh_token")||"";
+    tampilRecovery("");
+  }else{
+    RECOVERY_TOKEN=""; RECOVERY_REFRESH_TOKEN="";
+    tampilRecovery("Link reset password sudah kedaluwarsa atau sudah dipakai. Minta link reset baru, lalu buka link paling baru.");
+  }
+  return true;
+}
+$("#recoveryBack").addEventListener("click",function(){
+  RECOVERY_MODE=false; RECOVERY_TOKEN=""; RECOVERY_REFRESH_TOKEN="";
+  $("#recoveryPass").value=""; $("#recoveryPass2").value=""; $("#recoveryErr").textContent="";
+  bersihkanHashRecovery(); tampilLogin(); siapkanLoginAdmin();
+});
+$("#recoveryBtn").addEventListener("click",function(){
+  var pass=$("#recoveryPass").value, pass2=$("#recoveryPass2").value, btn=this;
+  if(!RECOVERY_TOKEN){
+    $("#recoveryErr").textContent="Link reset password sudah kedaluwarsa atau sudah dipakai. Minta link reset baru, lalu buka link paling baru.";
+    return;
+  }
+  if(pass.length<8){ $("#recoveryErr").textContent="Password baru minimal 8 karakter."; return; }
+  if(pass!==pass2){ $("#recoveryErr").textContent="Ulangi password belum sama. Periksa lagi."; return; }
+  if(!backendSiap()){
+    $("#recoveryErr").textContent="Konfigurasi database belum terbaca. Muat ulang halaman lalu coba lagi.";
+    return;
+  }
+  btn.disabled=true; btn.textContent="Menyimpan…"; $("#recoveryErr").textContent="";
+  fetch(backendBase()+"/auth/v1/user",{method:"PUT",
+    headers:{"apikey":PPDB_BACKEND.supabaseAnonKey,
+      "Authorization":"Bearer "+RECOVERY_TOKEN,
+      "Content-Type":"application/json"},
+    body:JSON.stringify({password:pass})})
+  .then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(j){
+      if(!r.ok){
+        var e=new Error(j.msg||j.message||j.error_description||j.error||"Gagal membuat password baru.");
+        e.status=r.status; throw e;
+      }
+      return j;
+    });
+  })
+  .then(function(u){
+    var sess={access_token:RECOVERY_TOKEN,refresh_token:RECOVERY_REFRESH_TOKEN,
+      token_type:"bearer",email:(u&&u.email)||""};
+    simpanSesi(sess); ADMIN_ONLINE=true; ADMIN_EMAIL=sess.email;
+    RECOVERY_MODE=false; RECOVERY_TOKEN=""; RECOVERY_REFRESH_TOKEN="";
+    $("#recoveryPass").value=""; $("#recoveryPass2").value="";
+    bersihkanHashRecovery();
+    return muatKontenOnline();
+  })
+  .then(function(){ tampilPanel(); alert2("Password baru tersimpan. Berhasil masuk sebagai admin online."); })
+  .catch(function(e){
+    if(e&& (e.status===401||e.status===403)){
+      RECOVERY_TOKEN=""; RECOVERY_REFRESH_TOKEN="";
+      tampilRecovery("Link reset password sudah kedaluwarsa atau sudah dipakai. Minta link reset baru, lalu buka link paling baru.");
+    }else{
+      $("#recoveryErr").textContent="Gagal menyimpan password baru. Periksa koneksi lalu coba lagi.";
+    }
+  })
+  .finally(function(){
+    btn.textContent="Simpan Password Baru";
+    btn.disabled=!RECOVERY_TOKEN;
+  });
+});
+$("#recoveryPass2").addEventListener("keydown",function(e){
+  if(e.key==="Enter") $("#recoveryBtn").click();
+});
 $("#adminOpen").addEventListener("click",function(){
   $("#adminOverlay").classList.add("open");
-  if(ADMIN_ONLINE&&ADMIN_SESSION) tampilPanel();
+  if(RECOVERY_MODE) tampilRecovery($("#recoveryErr").textContent);
+  else if(ADMIN_ONLINE&&ADMIN_SESSION) tampilPanel();
 });
 $("#loginBtn").addEventListener("click",function(){
   var email=$("#admEmail").value.trim(), pass=$("#admPass").value, btn=this;
