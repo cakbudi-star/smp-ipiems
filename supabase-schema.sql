@@ -10,8 +10,8 @@ create table if not exists public.admin_users (
   email text primary key,
   created_at timestamptz not null default now()
 );
--- Ganti dengan email admin PPDB sekolah, lalu buat user Auth dengan email yang sama:
--- insert into public.admin_users(email) values ('[email-admin-ppdb]') on conflict do nothing;
+-- Email admin website/PPDB (buat user Auth dengan email yang sama):
+insert into public.admin_users(email) values ('cakbudhisant@gmail.com') on conflict do nothing;
 
 create table if not exists public.ppdb_pendaftar (
   id uuid primary key default gen_random_uuid(),
@@ -91,3 +91,24 @@ insert into public.site_content(id) values ('main') on conflict (id) do nothing;
 -- 3) Uji sebelum klaim aman: kirim pendaftaran sebagai publik (harus berhasil, hanya dapat kode),
 --    coba SELECT sebagai anon (harus kosong/ditolak), login admin (harus bisa melihat),
 --    login non-admin (harus tidak bisa melihat), buka dokumen tanpa signed URL (harus ditolak).
+
+-- Bucket gambar website (berita/galeri): publik dibaca, hanya admin yang unggah/ubah/hapus.
+insert into storage.buckets (id, name, public)
+values ('smp-images','smp-images', true)
+on conflict (id) do update set public = true;
+drop policy if exists smp_images_read on storage.objects;
+create policy smp_images_read on storage.objects
+  for select to anon, authenticated using (bucket_id = 'smp-images');
+drop policy if exists smp_images_admin_write on storage.objects;
+create policy smp_images_admin_write on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'smp-images' and public.is_ppdb_admin());
+drop policy if exists smp_images_admin_update on storage.objects;
+create policy smp_images_admin_update on storage.objects
+  for update to authenticated
+  using (bucket_id = 'smp-images' and public.is_ppdb_admin())
+  with check (bucket_id = 'smp-images' and public.is_ppdb_admin());
+drop policy if exists smp_images_admin_delete on storage.objects;
+create policy smp_images_admin_delete on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'smp-images' and public.is_ppdb_admin());

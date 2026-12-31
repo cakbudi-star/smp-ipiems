@@ -20,11 +20,18 @@ jatuh tempo 13 Agu 2027) dibiarkan sebagai cadangan sampai habis; **matikan auto
 2. Tambahkan domain `smp-ipiems.sch.id` (+ `www`) di Vercel, arahkan record A/CNAME sesuai petunjuk Vercel.
 3. **MX/TXT tidak disentuh.** Verifikasi HTTPS aktif, lalu cek tampilan HP + desktop.
 
-## Admin website (berita/galeri/teks) — MODE LOKAL
-- Tombol **🔐 Admin Website** di footer. **PIN awal: `125125`** (segera ganti di tab Teks).
-- Perubahan hanya tersimpan di browser perangkat admin (localStorage) — **belum tampil untuk semua
-  pengunjung**. Agar tampil untuk semua: sambungkan database online (Supabase) atau edit file lalu deploy ulang.
-- Ada unduh/pulihkan cadangan JSON dan tombol kembalikan isi awal.
+## Admin website — ONLINE (email+password) / fallback Mode Lokal
+- Tombol **🔐 Admin Website** di footer.
+- Bila `config.js` terisi: login **email+password admin** (akun Auth, email terdaftar di
+  tabel `admin_users`: cakbudhisant@gmail.com). Berita/galeri/teks tersimpan online di tabel
+  `site_content` id `main` dan tampil untuk semua pengunjung; foto berita/galeri yang diunggah
+  masuk bucket publik `smp-images` (hanya admin bisa unggah/ubah/hapus).
+- Tab **PPDB** di panel admin: daftar pendaftar dari `ppdb_pendaftar`, ubah status
+  (baru/diverifikasi/diterima/cadangan/ditolak), tautan WA wali. Hanya admin login yang bisa melihat.
+- Tombol **🚪 Keluar Admin** ada di atas panel dan tab Data.
+- Bila `config.js` kosong: fallback **Mode Lokal PIN awal `125125`** (ganti di tab Teks);
+  perubahan hanya di browser perangkat itu, PPDB tidak bisa dilihat.
+- Ada unduh/pulihkan cadangan JSON dan tombol kembalikan isi awal (tersimpan sesuai mode aktif).
 
 ## PPDB/SPMB — keamanan data pendaftar (WAJIB dibaca)
 - Formulir PPDB di halaman **tidak menampilkan data pendaftar ke publik** dan **tidak menyimpan
@@ -36,7 +43,7 @@ jatuh tempo 13 Agu 2027) dibiarkan sebagai cadangan sampai habis; **matikan auto
 - Mengaktifkan backend: buat project Supabase → jalankan `supabase-schema.sql` → isi
   `supabaseUrl` + `supabaseAnonKey` di file `config.js` → deploy ulang → uji kirim 1 data.
 - RLS: publik (anon) hanya boleh **INSERT** ke `ppdb_pendaftar`; tidak bisa membaca/mengubah/menghapus.
-- Admin PPDB melihat data **hanya lewat login Supabase Auth** (email+password admin), **bukan** PIN lokal website.
+- Admin PPDB melihat data **hanya lewat login email+password admin** di panel website, **bukan** PIN lokal.
 - Dokumen sensitif (KK, akta, ijazah) **tidak diunggah ke bucket publik** dan tidak ada tombol unggah
   dokumen di halaman. Serahkan langsung ke sekretariat, atau setelah backend aktif gunakan bucket
   **privat** `ppdb-dokumen` dengan signed URL berjangka pendek khusus admin.
@@ -59,4 +66,4 @@ IG @ipiems_smp, TikTok @smpipiemssby, akreditasi A, gelombang & subsidi SPP, sya
 - Kontak: [jam layanan TU]
 - Berita awal: [nama lomba/tanggal/peringkat Paskibra], [keterangan acara Pisah Kenang]
 
-- Akun deploy: pakai akun cakbudi saja (GitHub, Vercel, Supabase).
+- Akun deploy: GitHub/Vercel cakbudi; database PPDB/admin akun baru cakbudhisant@gmail.com.

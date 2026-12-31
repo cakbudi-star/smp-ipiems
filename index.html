@@ -108,8 +108,15 @@ figure.photo .box{background:var(--navy2);display:flex;align-items:center;justif
 figure.photo img{max-width:100%;max-height:100%;object-fit:contain}
 figure.photo figcaption{padding:.8rem 1rem;font-weight:700}
 figure.photo figcaption small{display:block;font-weight:400;color:var(--muted)}
-.sambutan{display:grid;gap:18px}
-@media(min-width:860px){.sambutan{grid-template-columns:1.5fr 1fr}}
+.sambutan-card{display:grid;gap:22px;background:linear-gradient(135deg,var(--card),var(--soft));border:2px solid var(--gold);border-radius:22px;padding:1.6rem;box-shadow:var(--shadow);margin-bottom:18px}
+@media(min-width:860px){.sambutan-card{grid-template-columns:300px 1fr}}
+.sambutan-foto{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:top;border-radius:18px;background:var(--navy2)}
+.sambutan-placeholder{width:100%;aspect-ratio:4/4.6;border:2px dashed var(--warnline);background:var(--warnbg);color:var(--warnink);border-radius:18px;display:flex;flex-direction:column;gap:.6rem;align-items:center;justify-content:center;text-align:center;font-weight:800;padding:1rem}
+.sambutan-placeholder span{font-size:4rem}
+.sambutan-nama{font-size:1.45rem;font-weight:900;color:var(--navy);line-height:1.25}
+@media (prefers-color-scheme:dark){.sambutan-nama{color:#cfe0ff}}
+.sambutan-jabatan{color:var(--red);font-weight:800;margin:.2rem 0 1rem}
+.sambutan-teks p{color:var(--muted)}
 .sambutan .more{display:none}.sambutan.open .more{display:block}
 .visi{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:var(--radius);padding:1.6rem;text-align:center;box-shadow:var(--shadow)}
 .visi h3{color:var(--gold)} .visi p{font-size:1.15rem;font-weight:700;margin:.3rem 0}
@@ -169,6 +176,13 @@ footer h3{color:#fff} footer a{color:#ffd97a}
 .tabs button.on{background:var(--navy);color:#fff}
 @media (prefers-color-scheme:dark){.tabs button{color:#cfe0ff;border-color:#7ea6f2}.tabs button.on{background:var(--blue);color:#fff}}
 code{background:var(--soft);padding:.1rem .4rem;border-radius:6px;font-size:.88em;word-break:break-all}
+.admin-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.admin-head h3{margin:.2rem 0}
+.ppdb-item{border:1px solid var(--line);border-radius:14px;padding:.9rem;margin:.7rem 0}
+.ppdb-item .meta{display:grid;grid-template-columns:1fr 1fr;gap:.25rem .9rem;font-size:.93rem;margin:.5rem 0}
+.ppdb-item select{max-width:220px}
+.badge{display:inline-block;border-radius:999px;padding:.12rem .65rem;background:var(--soft);font-size:.82rem;font-weight:800}
+@media(max-width:600px){.ppdb-item .meta{grid-template-columns:1fr}.dialog{padding:1rem}}
 @media(max-width:600px){.chat-fab{width:56px;height:56px;border-radius:50%;padding:0;font-size:1.35rem;right:12px}.fab-txt{display:none}}
 </style>
 </head>
@@ -225,26 +239,25 @@ code{background:var(--soft);padding:.1rem .4rem;border-radius:6px;font-size:.88e
 <section class="block" id="profil">
   <div class="sec-head"><h2>Profil Sekolah</h2><div class="bar"></div></div>
   <div class="sambutan" id="sambutan">
-    <article class="card">
-      <h3>Sambutan Kepala Sekolah</h3>
-      <p><i>Assalamu’alaikum wr.wb.</i></p>
-      <p>Puji syukur kepada Allah SWT, Tuhan Yang Maha Esa, yang telah memberikan rahmat dan anugerah-Nya sehingga website SMP IPIEMS Surabaya ini dapat terbit. Salah satu tujuan dari website ini adalah untuk menjawab setiap kebutuhan informasi dengan memanfaatkan sarana teknologi informasi yang ada.</p>
-      <div class="more">
-        <p>Kami sadar sepenuhnya dalam rangka memajukan pendidikan di era berkembangnya teknologi informasi yang begitu pesat, sangat diperlukan berbagai sarana prasarana yang kondusif, kebutuhan berbagai informasi siswa, guru, orang tua maupun masyarakat, sehingga kami berusaha mewujudkan hal tersebut semaksimal mungkin.</p>
-        <p>Semoga dengan adanya website ini dapat membantu dan bermanfaat, terutama informasi yang berhubungan dengan pendidikan, ilmu pengetahuan dan informasi seputar SMP IPIEMS Surabaya. Besar harapan kami, sarana ini dapat memberi manfaat bagi semua pihak yang ada di lingkup pendidikan dan pemerhati pendidikan khususnya bagi SMP IPIEMS Surabaya.</p>
-        <p>Akhirnya kami mengharapkan masukan dari berbagai pihak untuk website ini agar kami terus belajar dan meng-update diri, sehingga tampilan, isi dan mutu website akan terus berkembang dan lebih baik nantinya. Terima kasih atas kerjasamanya, maju terus untuk mencapai SMP IPIEMS Surabaya yang lebih baik lagi.</p>
-        <p><i>Wassalamu’alaikum wr.wb.</i></p>
-        <p><b>Kepala SMP IPIEMS Surabaya</b><br><span class="ph">[Nama kepala sekolah]</span></p>
+    <article class="sambutan-card">
+      <div id="sambutanFotoWrap"></div>
+      <div>
+        <p class="badge">👩‍🏫 Sambutan Kepala Sekolah</p>
+        <div class="sambutan-nama" id="sambutanNama"></div>
+        <div class="sambutan-jabatan" id="sambutanJabatan"></div>
+        <div class="sambutan-teks" id="sambutanTeks"></div>
+        <button class="small-btn" id="sambutanBtn" type="button">Baca selengkapnya</button>
       </div>
-      <button class="small-btn" id="sambutanBtn" type="button">Baca selengkapnya</button>
     </article>
-    <div>
-      <div class="visi">
-        <h3>VISI</h3>
-        <p>“Unggul dalam kualitas dan berwawasan global berdasarkan iman dan taqwa kepada Tuhan Yang Maha Esa.”</p>
+    <div class="grid c2">
+      <div>
+        <div class="visi">
+          <h3>VISI</h3>
+          <p>“Unggul dalam kualitas dan berwawasan global berdasarkan iman dan taqwa kepada Tuhan Yang Maha Esa.”</p>
+        </div>
+        <p class="motto">MOTTO: “Terbaik merupakan tujuan, menjadi lebih baik adalah kewajiban.”</p>
       </div>
-      <p class="motto">MOTTO: “Terbaik merupakan tujuan, menjadi lebih baik adalah kewajiban.”</p>
-      <article class="card" style="margin-top:1rem">
+      <article class="card">
         <h3>Identitas Sekolah</h3>
         <ul>
           <li><b>Nama:</b> SMP IPIEMS Surabaya</li>
@@ -409,16 +422,6 @@ code{background:var(--soft);padding:.1rem .4rem;border-radius:6px;font-size:.88e
       <a class="btn blue" href="https://wa.me/6282143473796?text=Assalamualaikum%2C%20saya%20ingin%20mendaftar%20SPMB%20SMP%20IPIEMS%20Surabaya." target="_blank" rel="noopener">💬 Daftar via WhatsApp Panitia</a>
       <div id="ppdbResult" style="margin-top:1rem"></div>
     </form>
-    <details style="margin-top:1rem">
-      <summary style="font-weight:700;cursor:pointer;min-height:40px">ℹ️ Untuk admin sekolah: skema backend PPDB (Supabase)</summary>
-      <p style="color:var(--muted);font-size:.94rem">
-        Tabel <code>ppdb_pendaftar</code> (id, kode_daftar, nama_siswa, asal_sekolah, nama_wali, no_wa, email, gelombang, status, created_at)
-        dengan Row Level Security: publik (anon) hanya boleh <b>INSERT</b>, tidak bisa SELECT/UPDATE/DELETE.
-        Admin melihat data hanya lewat login Supabase Auth (bukan PIN lokal website).
-        Dokumen disimpan di bucket <b>privat</b> <code>ppdb-dokumen</code>, diakses admin dengan signed URL berjangka pendek.
-        SQL lengkap ada di file <code>supabase-schema.sql</code> pada paket website ini.
-      </p>
-    </details>
   </article>
 </section>
 
@@ -482,20 +485,34 @@ code{background:var(--soft);padding:.1rem .4rem;border-radius:6px;font-size:.88e
   <button class="x" data-close aria-label="Tutup">✕</button>
   <div id="adminLogin">
     <h3>🔐 Admin Website</h3>
-    <p style="color:var(--muted)">Masukkan PIN admin untuk mengelola berita, galeri, dan teks pengumuman.</p>
-    <label class="f" for="pinInput">PIN Admin</label>
-    <input type="password" id="pinInput" inputmode="numeric" maxlength="12" placeholder="••••••">
-    <p id="pinErr" style="color:var(--red);font-weight:700"></p>
-    <button class="btn blue" id="pinBtn" type="button">Masuk</button>
+    <div id="loginOnline" style="display:none">
+      <p style="color:var(--muted)">Masuk dengan email dan password admin untuk mengelola berita, galeri, teks, dan data PPDB.</p>
+      <label class="f" for="admEmail">Email Admin</label>
+      <input type="email" id="admEmail" autocomplete="username" placeholder="email@sekolah.sch.id">
+      <label class="f" for="admPass">Password</label>
+      <input type="password" id="admPass" autocomplete="current-password" placeholder="••••••••">
+      <p id="loginErr" style="color:var(--red);font-weight:700"></p>
+      <button class="btn blue" id="loginBtn" type="button">Masuk Admin</button>
+    </div>
+    <div id="loginLocal" style="display:none">
+      <p style="color:var(--muted)">Masukkan PIN admin untuk mengelola berita, galeri, dan teks pengumuman.</p>
+      <label class="f" for="pinInput">PIN Admin</label>
+      <input type="password" id="pinInput" inputmode="numeric" maxlength="12" placeholder="••••••">
+      <p id="pinErr" style="color:var(--red);font-weight:700"></p>
+      <button class="btn blue" id="pinBtn" type="button">Masuk</button>
+    </div>
+    <p id="loginLoading" style="color:var(--muted)">Memeriksa mode admin…</p>
   </div>
   <div id="adminPanel" style="display:none">
-    <h3>🛠️ Panel Admin — Mode Lokal</h3>
-    <div class="alert warn">⚠️ <b>Mode lokal:</b> perubahan berita/galeri/teks hanya tersimpan di browser perangkat ini (localStorage), belum tampil untuk semua pengunjung. Agar tampil untuk semua orang, sambungkan database online (Supabase) atau perbarui file website lalu deploy ulang.
-    PIN ini <b>bukan</b> untuk melihat data pendaftar PPDB — data PPDB hanya bisa diakses admin lewat login online (Supabase Auth) setelah backend terpasang.</div>
+    <div class="admin-head"><h3 id="adminTitle">🛠️ Panel Admin</h3>
+      <button class="small-btn danger" id="logoutTop" type="button">🚪 Keluar Admin</button></div>
+    <p id="adminWho" style="color:var(--muted);margin:.2rem 0"></p>
+    <div class="alert warn" id="adminModeInfo"></div>
     <div class="tabs">
       <button type="button" data-tab="berita" class="on">Berita</button>
       <button type="button" data-tab="galeri">Galeri</button>
       <button type="button" data-tab="teks">Teks</button>
+      <button type="button" data-tab="ppdb">PPDB</button>
       <button type="button" data-tab="data">Data</button>
     </div>
     <div data-pane="berita">
@@ -503,13 +520,15 @@ code{background:var(--soft);padding:.1rem .4rem;border-radius:6px;font-size:.88e
       <label class="f">Tanggal</label><input type="date" id="nTanggal">
       <label class="f">Isi ringkas</label><textarea id="nIsi" maxlength="800"></textarea>
       <label class="f">URL foto (opsional)</label><input type="url" id="nFoto" placeholder="https://…">
+      <label class="f">atau unggah foto berita dari perangkat</label>
+      <input type="file" id="nFile" accept="image/*">
       <p><button class="btn" id="nAdd" type="button">➕ Tambah Berita</button></p>
       <div id="nList"></div>
     </div>
     <div data-pane="galeri" style="display:none">
       <label class="f">Judul foto</label><input type="text" id="gJudul" maxlength="100">
       <label class="f">URL foto</label><input type="url" id="gUrl" placeholder="https://…">
-      <label class="f">atau unggah dari perangkat (diperkecil otomatis)</label>
+      <label class="f">atau unggah dari perangkat</label>
       <input type="file" id="gFile" accept="image/*">
       <p><button class="btn" id="gAdd" type="button">➕ Tambah Foto</button></p>
       <div id="gList"></div>
@@ -518,9 +537,24 @@ code{background:var(--soft);padding:.1rem .4rem;border-radius:6px;font-size:.88e
       <label class="f">Teks berjalan (running text)</label>
       <textarea id="tTicker" maxlength="600"></textarea>
       <p><button class="btn" id="tSave" type="button">💾 Simpan Teks</button></p>
+      <hr>
+      <h4>👩‍🏫 Sambutan Kepala Sekolah</h4>
+      <label class="f">Nama kepala sekolah</label><input type="text" id="sNama" maxlength="120">
+      <label class="f">Jabatan</label><input type="text" id="sJabatan" maxlength="120">
+      <label class="f">URL foto kepala sekolah</label><input type="url" id="sFoto" placeholder="https://…">
+      <label class="f">atau unggah foto dari perangkat</label><input type="file" id="sFile" accept="image/*">
+      <label class="f">Isi sambutan (pisahkan paragraf dengan baris kosong)</label>
+      <textarea id="sTeks" style="min-height:220px"></textarea>
+      <p><button class="btn" id="sSave" type="button">💾 Simpan Sambutan</button></p>
       <label class="f">Ganti PIN admin</label>
       <input type="password" id="pinNew" inputmode="numeric" maxlength="12" placeholder="PIN baru (min. 4 angka)">
       <p><button class="small-btn" id="pinChange" type="button">Ganti PIN</button></p>
+    </div>
+    <div data-pane="ppdb" style="display:none">
+      <p style="color:var(--muted)">Daftar pendaftar PPDB/SPMB. Data ini hanya tampil untuk admin yang login.</p>
+      <p><button class="small-btn" id="ppdbReload" type="button">🔄 Muat Ulang Pendaftar</button>
+      <span id="ppdbCount" class="badge"></span></p>
+      <div id="ppdbList"><p style="color:var(--muted)">Belum dimuat.</p></div>
     </div>
     <div data-pane="data" style="display:none">
       <p style="color:var(--muted)">Unduh cadangan isi website (berita, galeri, teks) atau pulihkan dari file cadangan.</p>
@@ -528,16 +562,16 @@ code{background:var(--soft);padding:.1rem .4rem;border-radius:6px;font-size:.88e
       <label class="small-btn" style="display:inline-flex;align-items:center;cursor:pointer">⬆️ Pulihkan Cadangan
         <input type="file" id="impFile" accept="application/json" style="display:none"></label></p>
       <p><button class="small-btn danger" id="resetBtn" type="button">↩️ Kembalikan Isi Awal</button>
-      <button class="small-btn" id="logoutBtn" type="button">Keluar Admin</button></p>
+      <button class="small-btn danger" id="logoutBtn" type="button">🚪 Keluar Admin</button></p>
     </div>
   </div>
 </div></div>
 
 <script>
 "use strict";
-/* ============ KONFIGURASI BACKEND PPDB (Supabase) ============
-   Diisi lewat file config.js setelah project Supabase dibuat &
-   supabase-schema.sql dijalankan. Selama kosong, formulir TIDAK
+/* ============ KONFIGURASI BACKEND ONLINE ============
+   Diisi lewat file config.js setelah project database dibuat &
+   skema database dijalankan. Selama kosong, formulir TIDAK
    menerima pendaftaran resmi. */
 var PPDB_BACKEND = { supabaseUrl:"", supabaseAnonKey:"", table:"ppdb_pendaftar" };
 /* Muat config.js (paket deploy) bila ada; bila tidak ada, backend dianggap belum terpasang. */
@@ -579,6 +613,8 @@ $("#sambutanBtn").addEventListener("click",function(){
 
 /* ---------- Data awal (dari web & brosur resmi sekolah) ---------- */
 var DEFAULTS = {
+  sambutan:{nama:"[Nama kepala sekolah]",jabatan:"Kepala SMP IPIEMS Surabaya",foto:"",
+    teks:"Assalamu’alaikum wr.wb.\n\nPuji syukur kepada Allah SWT, Tuhan Yang Maha Esa, yang telah memberikan rahmat dan anugerah-Nya sehingga website SMP IPIEMS Surabaya ini dapat terbit. Salah satu tujuan dari website ini adalah untuk menjawab setiap kebutuhan informasi dengan memanfaatkan sarana teknologi informasi yang ada.\n\nKami sadar sepenuhnya dalam rangka memajukan pendidikan di era berkembangnya teknologi informasi yang begitu pesat, sangat diperlukan berbagai sarana prasarana yang kondusif, kebutuhan berbagai informasi siswa, guru, orang tua maupun masyarakat, sehingga kami berusaha mewujudkan hal tersebut semaksimal mungkin.\n\nSemoga dengan adanya website ini dapat membantu dan bermanfaat, terutama informasi yang berhubungan dengan pendidikan, ilmu pengetahuan dan informasi seputar SMP IPIEMS Surabaya. Besar harapan kami, sarana ini dapat memberi manfaat bagi semua pihak yang ada di lingkup pendidikan dan pemerhati pendidikan khususnya bagi SMP IPIEMS Surabaya.\n\nAkhirnya kami mengharapkan masukan dari berbagai pihak untuk website ini agar kami terus belajar dan meng-update diri, sehingga tampilan, isi dan mutu website akan terus berkembang dan lebih baik nantinya. Terima kasih atas kerjasamanya, maju terus untuk mencapai SMP IPIEMS Surabaya yang lebih baik lagi.\n\nWassalamu’alaikum wr.wb."},
   ticker: "Selamat datang di website SMP IPIEMS Surabaya — Satukan Hati Gapai Prestasi  •  SPMB Tahun Ajaran 2026/2027 dibuka Januari–Juli 2026  •  Gelombang 1 (Jan–Mar): subsidi SPP 50% selama 1 semester  •  Gelombang 2 (Apr–Jul): subsidi Rp50.000 selama 1 tahun  •  Layanan Sekretariat SPMB setiap hari 08.00–15.00 WIB  •  Info: 0821 4347 3796 / (031) 5923769  •  Instagram @ipiems_smp",
   berita: [
     {judul:"SPMB SMP IPIEMS Surabaya 2026/2027 Dibuka", tanggal:"2026-01-01", foto:"assets/poster-spmb.jpg",
@@ -614,14 +650,55 @@ var SLIDES = [
 
 /* ---------- Penyimpanan lokal (berita/galeri/teks saja) ---------- */
 var LS_KEY="smp-ipiems-site-v1";
+function normalData(d){
+  if(!d||!d.berita||!d.galeri) return JSON.parse(JSON.stringify(DEFAULTS));
+  if(!d.sambutan) d.sambutan=JSON.parse(JSON.stringify(DEFAULTS.sambutan));
+  return d;
+}
 function loadData(){
   try{ var d=JSON.parse(localStorage.getItem(LS_KEY)||"null");
-    if(d && d.berita && d.galeri) return d; }catch(e){}
+    if(d && d.berita && d.galeri) return normalData(d); }catch(e){}
   return JSON.parse(JSON.stringify(DEFAULTS));
 }
 function saveData(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(DATA)); }catch(e){
   alert2("Penyimpanan browser penuh. Hapus foto galeri yang besar lalu coba lagi."); } }
 var DATA = loadData();
+var ADMIN_ONLINE=false, ADMIN_SESSION=null, ADMIN_EMAIL="";
+function backendBase(){ return PPDB_BACKEND.supabaseUrl.replace(/\/$/,""); }
+function apiFetch(path,opts){
+  opts=opts||{}; opts.headers=Object.assign({"apikey":PPDB_BACKEND.supabaseAnonKey,
+    "Authorization":"Bearer "+((ADMIN_SESSION&&ADMIN_SESSION.access_token)||PPDB_BACKEND.supabaseAnonKey)},
+    opts.headers||{});
+  return fetch(backendBase()+path,opts);
+}
+function simpanKonten(){
+  if(ADMIN_ONLINE && ADMIN_SESSION){
+    return apiFetch("/rest/v1/site_content",{method:"POST",
+      headers:{"Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},
+      body:JSON.stringify({id:"main",data:DATA,updated_at:new Date().toISOString()})})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); saveData(); return true; });
+  }
+  saveData(); return Promise.resolve(true);
+}
+function muatKontenOnline(){
+  if(!backendSiap()) return Promise.resolve(false);
+  return apiFetch("/rest/v1/site_content?id=eq.main&select=data")
+    .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(function(rows){
+      var d=rows&&rows[0]&&rows[0].data;
+      if(d&&d.berita&&d.galeri){ DATA=normalData(d); saveData(); renderAll(); return true; }
+      return false;
+    }).catch(function(){ return false; });
+}
+function unggahGambar(file,prefix){
+  if(!(ADMIN_ONLINE&&ADMIN_SESSION)) return Promise.reject(new Error("offline"));
+  var ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+  var path=prefix+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,9)+"."+ext;
+  return apiFetch("/storage/v1/object/smp-images/"+path,{method:"POST",
+    headers:{"Content-Type":file.type||"image/jpeg","x-upsert":"false"},body:file})
+    .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status);
+      return backendBase()+"/storage/v1/object/public/smp-images/"+path; });
+}
 function alert2(m){ var d=document.createElement("div"); d.className="alert warn"; d.textContent=m;
   document.body.appendChild(d); d.style.cssText="position:fixed;left:12px;right:12px;bottom:90px;z-index:99";
   setTimeout(function(){ d.remove(); },4500); }
@@ -690,7 +767,23 @@ function renderGaleri(){
     el.addEventListener("keydown",function(e){ if(e.key==="Enter") open(); });
   });
 }
-function renderAll(){ renderTicker(); renderBerita(); renderGaleri(); }
+function renderSambutan(){
+  var sm=DATA.sambutan||DEFAULTS.sambutan;
+  $("#sambutanFotoWrap").innerHTML = sm.foto
+    ? '<img class="sambutan-foto" src="'+esc(sm.foto)+'" alt="Foto '+esc(sm.nama)+'">'
+    : '<div class="sambutan-placeholder"><span>👩‍🏫</span>[Foto kepala sekolah]<small>Unggah lewat Admin &gt; Teks</small></div>';
+  $("#sambutanNama").innerHTML = /^\[.*\]$/.test(sm.nama||"") ? '<span class="ph">'+esc(sm.nama)+'</span>' : esc(sm.nama);
+  $("#sambutanJabatan").textContent = sm.jabatan||"Kepala SMP IPIEMS Surabaya";
+  var paras=String(sm.teks||"").split(/\n\s*\n/).filter(Boolean);
+  $("#sambutanTeks").innerHTML = paras.map(function(t,i){
+    return (i===2?'<div class="more">':"")+"<p>"+esc(t).replace(/\n/g,"<br>")+"</p>"
+      +(i===paras.length-1&&paras.length>2?"</div>":"");
+  }).join("");
+  $("#sambutan").classList.remove("open");
+  $("#sambutanBtn").textContent="Baca selengkapnya";
+  $("#sambutanBtn").style.display=paras.length>2?"":"none";
+}
+function renderAll(){ renderTicker(); renderSambutan(); renderBerita(); renderGaleri(); }
 
 /* ---------- Overlay umum ---------- */
 $$(".overlay").forEach(function(o){
@@ -714,7 +807,8 @@ function renderPpdbStatus(){
       +"setiap hari 08.00–15.00 WIB di Jl. Raya Menur No. 125 Surabaya. Formulir di bawah hanya pratinjau tampilan.";
   }
 }
-renderPpdbStatus(); ppdbConfigReady.then(renderPpdbStatus);
+renderPpdbStatus();
+ppdbConfigReady.then(function(){ renderPpdbStatus(); muatKontenOnline(); siapkanLoginAdmin(); });
 $("#ppdbForm").addEventListener("submit",function(e){
   e.preventDefault();
   var nama=$("#fNama").value.trim(), asal=$("#fAsal").value.trim(), ortu=$("#fOrtu").value.trim(),
@@ -770,8 +864,7 @@ var FAQ=[
   a:"SMP IPIEMS Surabaya terakreditasi A."},
  {k:["visi","misi","motto","slogan"],
   a:"Slogan: “Satukan Hati Gapai Prestasi”.\nVisi: Unggul dalam kualitas dan berwawasan global berdasarkan iman dan taqwa kepada Tuhan Yang Maha Esa.\nMotto: Terbaik merupakan tujuan, menjadi lebih baik adalah kewajiban."},
- {k:["kepala sekolah","kepsek"],
-  a:"Sambutan Kepala Sekolah dapat dibaca di menu Profil. Untuk nama dan foto resmi kepala sekolah, silakan konfirmasi ke TU: (031) 5923769."},
+ {k:["kepala sekolah","kepsek"], dinamis:"kepsek"},
  {k:["halo","hai","assalamualaikum","selamat","pagi","siang","sore","malam"],
   a:"Wa’alaikumsalam, selamat datang di SMP IPIEMS Surabaya! 😊 Silakan tanya tentang PPDB/SPMB, syarat, biaya, ekstrakurikuler, alamat, atau kontak sekolah."}
 ];
@@ -783,7 +876,15 @@ function chatReply(q){
   var s=q.toLowerCase();
   for(var i=0;i<FAQ.length;i++)
     for(var j=0;j<FAQ[i].k.length;j++)
-      if(s.indexOf(FAQ[i].k[j])>-1) return FAQ[i].a;
+      if(s.indexOf(FAQ[i].k[j])>-1){
+        if(FAQ[i].dinamis==="kepsek"){
+          var sm=DATA.sambutan||{};
+          return (sm.nama&&!/^\[.*\]$/.test(sm.nama))
+            ? "👩‍🏫 "+(sm.jabatan||"Kepala Sekolah")+": "+sm.nama+". Sambutannya dapat dibaca di menu Profil."
+            : "Sambutan Kepala Sekolah dapat dibaca di menu Profil. Untuk nama dan foto resmi kepala sekolah, silakan konfirmasi ke TU: (031) 5923769.";
+        }
+        return FAQ[i].a;
+      }
   return "Maaf, saya belum bisa menjawab itu. 🙏 Silakan hubungi sekolah: WA 0821 4347 3796, telepon (031) 5923769, atau email info@smp-ipiems.sch.id. Coba tanya: PPDB, syarat, biaya, ekskul, alamat, kontak.";
 }
 var chatStarted=false;
@@ -806,21 +907,88 @@ $("#chatForm").addEventListener("submit",function(e){
   setTimeout(function(){ chatAdd(chatReply(v)); },350);
 });
 
-/* ---------- Admin PIN (mode lokal: berita/galeri/teks) ---------- */
+/* ---------- Admin online / Mode Lokal ---------- */
 function pinNow(){ try{ return localStorage.getItem("smp-ipiems-pin")||ADMIN_PIN_AWAL; }
   catch(e){ return ADMIN_PIN_AWAL; } }
-$("#adminOpen").addEventListener("click",function(){ $("#adminOverlay").classList.add("open"); });
+function simpanSesi(sess){
+  ADMIN_SESSION=sess;
+  try{ if(sess) sessionStorage.setItem("smp-ipiems-admin",JSON.stringify(sess));
+       else sessionStorage.removeItem("smp-ipiems-admin"); }catch(e){}
+}
+function ambilSesi(){
+  try{ return JSON.parse(sessionStorage.getItem("smp-ipiems-admin")||"null"); }catch(e){ return null; }
+}
+function tampilPanel(){
+  $("#adminLogin").style.display="none"; $("#adminPanel").style.display="block";
+  $("#adminTitle").textContent = ADMIN_ONLINE ? "🛠️ Panel Admin — Online" : "🛠️ Panel Admin — Mode Lokal";
+  $("#adminWho").textContent = ADMIN_ONLINE ? ("Login sebagai "+ADMIN_EMAIL) : "";
+  $("#adminModeInfo").className = ADMIN_ONLINE ? "alert ok" : "alert warn";
+  $("#adminModeInfo").innerHTML = ADMIN_ONLINE
+    ? "✅ <b>Mode online:</b> berita, galeri, dan teks tersimpan di server dan tampil untuk semua pengunjung. Foto yang diunggah tersimpan online."
+    : "⚠️ <b>Mode lokal:</b> perubahan berita/galeri/teks hanya tersimpan di browser perangkat ini, belum tampil untuk semua pengunjung. Data PPDB tidak bisa dilihat di mode lokal.";
+  $("#tTicker").value=DATA.ticker||"";
+  var sm=DATA.sambutan||DEFAULTS.sambutan;
+  $("#sNama").value=sm.nama||""; $("#sJabatan").value=sm.jabatan||"";
+  $("#sFoto").value=(sm.foto&&sm.foto.indexOf("data:")!==0)?sm.foto:""; $("#sTeks").value=sm.teks||"";
+  renderAdminLists();
+  if(ADMIN_ONLINE) muatPendaftar();
+}
+function tampilLogin(){
+  $("#adminPanel").style.display="none"; $("#adminLogin").style.display="block";
+  $("#admPass").value=""; $("#pinInput").value="";
+}
+function siapkanLoginAdmin(){
+  $("#loginLoading").style.display="none";
+  if(backendSiap()){
+    $("#loginOnline").style.display="block"; $("#loginLocal").style.display="none";
+    var sess=ambilSesi();
+    if(sess&&sess.access_token){
+      ADMIN_SESSION=sess;
+      apiFetch("/auth/v1/user").then(function(r){
+        if(!r.ok) throw new Error("sesi habis"); return r.json();
+      }).then(function(u){
+        ADMIN_ONLINE=true; ADMIN_EMAIL=u.email||sess.email||""; tampilPanel();
+      }).catch(function(){ simpanSesi(null); ADMIN_ONLINE=false; });
+    }
+  }else{
+    $("#loginOnline").style.display="none"; $("#loginLocal").style.display="block";
+  }
+}
+$("#adminOpen").addEventListener("click",function(){
+  $("#adminOverlay").classList.add("open");
+  if(ADMIN_ONLINE&&ADMIN_SESSION) tampilPanel();
+});
+$("#loginBtn").addEventListener("click",function(){
+  var email=$("#admEmail").value.trim(), pass=$("#admPass").value, btn=this;
+  if(!email||!pass){ $("#loginErr").textContent="Email dan password wajib diisi."; return; }
+  btn.disabled=true; btn.textContent="Memeriksa…"; $("#loginErr").textContent="";
+  fetch(backendBase()+"/auth/v1/token?grant_type=password",{method:"POST",
+    headers:{"apikey":PPDB_BACKEND.supabaseAnonKey,"Content-Type":"application/json"},
+    body:JSON.stringify({email:email,password:pass})})
+  .then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error_description||j.msg||"Login gagal."); return j; }); })
+  .then(function(j){
+    j.email=email; simpanSesi(j); ADMIN_ONLINE=true; ADMIN_EMAIL=email;
+    return muatKontenOnline();
+  }).then(function(){ tampilPanel(); alert2("Berhasil masuk sebagai admin online."); })
+  .catch(function(e){ $("#loginErr").textContent="Login gagal. Periksa email/password admin."; })
+  .finally(function(){ btn.disabled=false; btn.textContent="Masuk Admin"; });
+});
+$("#admPass").addEventListener("keydown",function(e){ if(e.key==="Enter") $("#loginBtn").click(); });
 $("#pinBtn").addEventListener("click",function(){
   if($("#pinInput").value===pinNow()){
-    $("#adminLogin").style.display="none"; $("#adminPanel").style.display="block";
-    $("#pinErr").textContent=""; $("#tTicker").value=DATA.ticker; renderAdminLists();
+    ADMIN_ONLINE=false; $("#pinErr").textContent=""; tampilPanel();
   }else $("#pinErr").textContent="PIN salah. Coba lagi.";
 });
 $("#pinInput").addEventListener("keydown",function(e){ if(e.key==="Enter") $("#pinBtn").click(); });
 $$(".tabs button").forEach(function(b){ b.addEventListener("click",function(){
   $$(".tabs button").forEach(function(x){ x.classList.toggle("on",x===b); });
   $$("[data-pane]").forEach(function(p){ p.style.display = p.dataset.pane===b.dataset.tab?"block":"none"; });
+  if(b.dataset.tab==="ppdb"&&ADMIN_ONLINE) muatPendaftar();
 });});
+function selesaiSimpan(pesan){
+  return simpanKonten().then(function(){ renderAll(); renderAdminLists(); alert2(pesan); })
+    .catch(function(){ alert2("Gagal menyimpan ke server. Periksa koneksi lalu coba lagi."); });
+}
 function renderAdminLists(){
   $("#nList").innerHTML=DATA.berita.map(function(n,i){
     return '<div class="admin-item"><span><b>'+esc(n.judul)+'</b><br><small>'+esc(fmtTgl(n.tanggal))+'</small></span>'
@@ -829,43 +997,91 @@ function renderAdminLists(){
     return '<div class="admin-item"><span><b>'+esc(g.judul)+'</b></span>'
       +'<button class="small-btn danger" data-del-gal="'+i+'" type="button">Hapus</button></div>'; }).join("");
   $$("[data-del-news]").forEach(function(b){ b.addEventListener("click",function(){
-    DATA.berita.splice(+b.dataset.delNews,1); saveData(); renderAll(); renderAdminLists(); }); });
+    DATA.berita.splice(+b.dataset.delNews,1); selesaiSimpan("Berita dihapus."); }); });
   $$("[data-del-gal]").forEach(function(b){ b.addEventListener("click",function(){
-    DATA.galeri.splice(+b.dataset.delGal,1); saveData(); renderAll(); renderAdminLists(); }); });
+    DATA.galeri.splice(+b.dataset.delGal,1); selesaiSimpan("Foto dihapus."); }); });
 }
+var beritaFile=null, galFile=null, galFileData="";
+function perkecilFoto(file){
+  return new Promise(function(resolve,reject){
+    var img=new Image(), url=URL.createObjectURL(file);
+    img.onload=function(){
+      var scale=Math.min(1,1200/Math.max(img.width,img.height));
+      var c=document.createElement("canvas");
+      c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function(b){ resolve(b||file); },"image/jpeg",0.82);
+    };
+    img.onerror=reject; img.src=url;
+  });
+}
+$("#nFile").addEventListener("change",function(){ beritaFile=this.files[0]||null;
+  if(beritaFile) alert2("Foto berita siap. Klik “Tambah Berita”."); });
 $("#nAdd").addEventListener("click",function(){
   var j=$("#nJudul").value.trim(); if(!j){ alert2("Judul berita wajib diisi."); return; }
-  DATA.berita.unshift({judul:j,tanggal:$("#nTanggal").value||new Date().toISOString().slice(0,10),
-    isi:$("#nIsi").value.trim(),foto:$("#nFoto").value.trim()});
-  saveData(); renderAll(); renderAdminLists();
-  $("#nJudul").value=$("#nIsi").value=$("#nFoto").value=""; alert2("Berita ditambahkan (mode lokal).");
+  var btn=this; btn.disabled=true;
+  var fotoPromise = beritaFile
+    ? (ADMIN_ONLINE ? perkecilFoto(beritaFile).then(function(b){
+        b.name="berita.jpg"; return unggahGambar(b,"berita"); })
+      : perkecilFoto(beritaFile).then(function(b){ return new Promise(function(res){
+          var r=new FileReader(); r.onload=function(){res(r.result);}; r.readAsDataURL(b); }); }))
+    : Promise.resolve($("#nFoto").value.trim());
+  fotoPromise.then(function(foto){
+    DATA.berita.unshift({judul:j,tanggal:$("#nTanggal").value||new Date().toISOString().slice(0,10),
+      isi:$("#nIsi").value.trim(),foto:foto});
+    return selesaiSimpan(ADMIN_ONLINE?"Berita tersimpan online.":"Berita ditambahkan (mode lokal).");
+  }).then(function(){
+    beritaFile=null; $("#nJudul").value=$("#nIsi").value=$("#nFoto").value=""; $("#nFile").value="";
+  }).catch(function(){ alert2("Gagal mengunggah foto berita. Coba lagi."); })
+  .finally(function(){ btn.disabled=false; });
 });
-var galFileData="";
 $("#gFile").addEventListener("change",function(){
-  var f=this.files[0]; if(!f)return;
-  var img=new Image(), url=URL.createObjectURL(f);
-  img.onload=function(){
-    var scale=Math.min(1,1200/img.width), c=document.createElement("canvas");
-    c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
-    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-    galFileData=c.toDataURL("image/jpeg",0.8); URL.revokeObjectURL(url);
-    alert2("Foto siap ditambahkan. Klik “Tambah Foto”.");
-  };
-  img.src=url;
+  galFile=this.files[0]||null; galFileData="";
+  if(galFile) alert2("Foto siap ditambahkan. Klik “Tambah Foto”.");
 });
 $("#gAdd").addEventListener("click",function(){
-  var foto=galFileData||$("#gUrl").value.trim();
-  if(!foto){ alert2("Isi URL foto atau unggah foto dulu."); return; }
-  DATA.galeri.unshift({judul:$("#gJudul").value.trim()||"Kegiatan SMP IPIEMS",foto:foto});
-  saveData(); renderAll(); renderAdminLists();
-  galFileData=""; $("#gJudul").value=$("#gUrl").value=""; $("#gFile").value="";
-  alert2("Foto ditambahkan (mode lokal).");
+  if(!galFile&&!$("#gUrl").value.trim()){ alert2("Isi URL foto atau unggah foto dulu."); return; }
+  var btn=this; btn.disabled=true;
+  var fotoPromise = galFile
+    ? (ADMIN_ONLINE ? perkecilFoto(galFile).then(function(b){
+        b.name="galeri.jpg"; return unggahGambar(b,"galeri"); })
+      : perkecilFoto(galFile).then(function(b){ return new Promise(function(res){
+          var r=new FileReader(); r.onload=function(){res(r.result);}; r.readAsDataURL(b); }); }))
+    : Promise.resolve($("#gUrl").value.trim());
+  fotoPromise.then(function(foto){
+    DATA.galeri.unshift({judul:$("#gJudul").value.trim()||"Kegiatan SMP IPIEMS",foto:foto});
+    return selesaiSimpan(ADMIN_ONLINE?"Foto tersimpan online.":"Foto ditambahkan (mode lokal).");
+  }).then(function(){ galFile=null; $("#gJudul").value=$("#gUrl").value=""; $("#gFile").value=""; })
+  .catch(function(){ alert2("Gagal mengunggah foto. Coba lagi."); })
+  .finally(function(){ btn.disabled=false; });
 });
 $("#tSave").addEventListener("click",function(){
   DATA.ticker=$("#tTicker").value.trim()||DEFAULTS.ticker;
-  saveData(); renderTicker(); alert2("Teks berjalan disimpan (mode lokal).");
+  selesaiSimpan(ADMIN_ONLINE?"Teks berjalan tersimpan online.":"Teks berjalan disimpan (mode lokal).");
+});
+var sambutanFile=null;
+$("#sFile").addEventListener("change",function(){ sambutanFile=this.files[0]||null;
+  if(sambutanFile) alert2("Foto kepala sekolah siap. Klik “Simpan Sambutan”."); });
+$("#sSave").addEventListener("click",function(){
+  var btn=this; btn.disabled=true;
+  var fotoPromise = sambutanFile
+    ? (ADMIN_ONLINE ? perkecilFoto(sambutanFile).then(function(b){
+        b.name="kepala-sekolah.jpg"; return unggahGambar(b,"sambutan"); })
+      : perkecilFoto(sambutanFile).then(function(b){ return new Promise(function(res){
+          var r=new FileReader(); r.onload=function(){res(r.result);}; r.readAsDataURL(b); }); }))
+    : Promise.resolve($("#sFoto").value.trim() || (DATA.sambutan&&DATA.sambutan.foto) || "");
+  fotoPromise.then(function(foto){
+    DATA.sambutan={nama:$("#sNama").value.trim()||"[Nama kepala sekolah]",
+      jabatan:$("#sJabatan").value.trim()||"Kepala SMP IPIEMS Surabaya",
+      foto:foto,teks:$("#sTeks").value.trim()};
+    return selesaiSimpan(ADMIN_ONLINE?"Sambutan kepala sekolah tersimpan online.":"Sambutan disimpan (mode lokal).");
+  }).then(function(){ sambutanFile=null; $("#sFile").value=""; })
+  .catch(function(){ alert2("Gagal menyimpan sambutan/foto. Coba lagi."); })
+  .finally(function(){ btn.disabled=false; });
 });
 $("#pinChange").addEventListener("click",function(){
+  if(ADMIN_ONLINE){ alert2("Mode online memakai password akun admin, bukan PIN."); return; }
   var p=$("#pinNew").value.trim();
   if(p.length<4){ alert2("PIN baru minimal 4 angka."); return; }
   try{ localStorage.setItem("smp-ipiems-pin",p); }catch(e){}
@@ -879,19 +1095,70 @@ $("#expBtn").addEventListener("click",function(){
 $("#impFile").addEventListener("change",function(){
   var f=this.files[0]; if(!f)return;
   f.text().then(function(t){ var d=JSON.parse(t);
-    if(d&&d.berita&&d.galeri){ DATA=d; saveData(); renderAll(); renderAdminLists();
-      $("#tTicker").value=DATA.ticker||""; alert2("Cadangan dipulihkan (mode lokal)."); }
+    if(d&&d.berita&&d.galeri){ DATA=normalData(d); $("#tTicker").value=DATA.ticker||"";
+      selesaiSimpan("Cadangan dipulihkan."); }
     else alert2("File cadangan tidak valid.");
   }).catch(function(){ alert2("File cadangan tidak valid."); });
 });
 $("#resetBtn").addEventListener("click",function(){
-  DATA=JSON.parse(JSON.stringify(DEFAULTS)); saveData(); renderAll(); renderAdminLists();
-  $("#tTicker").value=DATA.ticker; alert2("Isi website dikembalikan ke awal.");
+  if(!confirm("Kembalikan isi website ke awal?")) return;
+  DATA=JSON.parse(JSON.stringify(DEFAULTS)); $("#tTicker").value=DATA.ticker;
+  selesaiSimpan("Isi website dikembalikan ke awal.");
 });
-$("#logoutBtn").addEventListener("click",function(){
-  $("#adminPanel").style.display="none"; $("#adminLogin").style.display="block";
-  $("#pinInput").value=""; $("#adminOverlay").classList.remove("open");
-});
+/* ---------- PPDB admin ---------- */
+var PPDB_STATUS=["baru","diverifikasi","diterima","cadangan","ditolak"];
+function muatPendaftar(){
+  var box=$("#ppdbList");
+  if(!ADMIN_ONLINE){ box.innerHTML='<div class="alert warn">Data PPDB hanya bisa dilihat admin online. Masuk dengan email+password admin.</div>';
+    $("#ppdbCount").textContent=""; return; }
+  box.innerHTML='<p style="color:var(--muted)">Memuat pendaftar…</p>';
+  apiFetch("/rest/v1/ppdb_pendaftar?select=*&order=created_at.desc")
+  .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+  .then(function(rows){
+    $("#ppdbCount").textContent=rows.length+" pendaftar";
+    if(!rows.length){ box.innerHTML='<p style="color:var(--muted)">Belum ada pendaftar.</p>'; return; }
+    box.innerHTML=rows.map(function(x){
+      var wa=String(x.no_wa||"").replace(/[^0-9]/g,"");
+      if(wa.indexOf("0")===0) wa="62"+wa.slice(1);
+      return '<div class="ppdb-item"><b>'+esc(x.nama_siswa)+'</b> '
+        +'<span class="badge">'+esc(x.kode_daftar||"-")+'</span>'
+        +'<div class="meta">'
+        +'<span>Asal sekolah: <b>'+esc(x.asal_sekolah||"-")+'</b></span>'
+        +'<span>Gelombang: <b>'+esc(x.gelombang||"-")+'</b></span>'
+        +'<span>Wali: <b>'+esc(x.nama_wali||"-")+'</b></span>'
+        +'<span>WA: <a href="https://wa.me/'+esc(wa)+'" target="_blank" rel="noopener">'+esc(x.no_wa||"-")+'</a></span>'
+        +'<span>Email: <b>'+esc(x.email||"-")+'</b></span>'
+        +'<span>Daftar: <b>'+esc(String(x.created_at||"").slice(0,10))+'</b></span>'
+        +'</div><label class="f">Status</label>'
+        +'<select data-ppdb-status="'+esc(x.id)+'">'
+        +PPDB_STATUS.map(function(st){ return '<option value="'+st+'"'+(x.status===st?" selected":"")+'>'+st+'</option>'; }).join("")
+        +'</select></div>';
+    }).join("");
+    $$("[data-ppdb-status]").forEach(function(sel){ sel.addEventListener("change",function(){
+      sel.disabled=true;
+      apiFetch("/rest/v1/ppdb_pendaftar?id=eq."+encodeURIComponent(sel.dataset.ppdbStatus),
+        {method:"PATCH",headers:{"Content-Type":"application/json","Prefer":"return=minimal"},
+         body:JSON.stringify({status:sel.value})})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); alert2("Status pendaftar diperbarui."); })
+      .catch(function(){ alert2("Gagal memperbarui status."); muatPendaftar(); })
+      .finally(function(){ sel.disabled=false; });
+    });});
+  }).catch(function(){
+    box.innerHTML='<div class="alert warn">Gagal memuat pendaftar. Pastikan akun ini terdaftar sebagai admin, lalu coba lagi.</div>';
+  });
+}
+$("#ppdbReload").addEventListener("click",muatPendaftar);
+function keluarAdmin(){
+  var selesai=function(){
+    simpanSesi(null); ADMIN_ONLINE=false; ADMIN_EMAIL=""; tampilLogin();
+    $("#adminOverlay").classList.remove("open"); alert2("Sudah keluar dari admin.");
+  };
+  if(ADMIN_ONLINE&&ADMIN_SESSION){
+    apiFetch("/auth/v1/logout",{method:"POST"}).then(selesai).catch(selesai);
+  }else selesai();
+}
+$("#logoutBtn").addEventListener("click",keluarAdmin);
+$("#logoutTop").addEventListener("click",keluarAdmin);
 
 /* ---------- Mulai ---------- */
 renderSlider(); renderAll();
