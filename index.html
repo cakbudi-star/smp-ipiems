@@ -525,6 +525,7 @@ code{background:var(--soft);padding:.1rem .4rem;border-radius:6px;font-size:.88e
       <button type="button" data-tab="galeri">Galeri</button>
       <button type="button" data-tab="teks">Teks</button>
       <button type="button" data-tab="ppdb">PPDB</button>
+      <button type="button" data-tab="admin">Admin</button>
       <button type="button" data-tab="data">Data</button>
     </div>
     <div data-pane="berita">
@@ -567,6 +568,17 @@ code{background:var(--soft);padding:.1rem .4rem;border-radius:6px;font-size:.88e
       <p><button class="small-btn" id="ppdbReload" type="button">🔄 Muat Ulang Pendaftar</button>
       <span id="ppdbCount" class="badge"></span></p>
       <div id="ppdbList"><p style="color:var(--muted)">Belum dimuat.</p></div>
+    </div>
+    <div data-pane="admin" style="display:none">
+      <p style="color:var(--muted)">Kelola akun admin website. Admin baru langsung bisa login dengan email + password yang dibuat di sini.</p>
+      <label class="f" for="admNewEmail">Email admin baru</label>
+      <input type="email" id="admNewEmail" autocomplete="off" placeholder="nama@sekolah.sch.id">
+      <label class="f" for="admNewPass">Password admin baru</label>
+      <input type="password" id="admNewPass" autocomplete="new-password" minlength="8" placeholder="Minimal 8 karakter">
+      <p id="admMsg" style="font-weight:700"></p>
+      <p><button class="btn" id="admAdd" type="button">➕ Tambah Admin</button>
+      <button class="small-btn" id="admReload" type="button">🔄 Muat Ulang Daftar</button></p>
+      <div id="admList"><p style="color:var(--muted)">Belum dimuat.</p></div>
     </div>
     <div data-pane="data" style="display:none">
       <p style="color:var(--muted)">Unduh cadangan isi website (berita, galeri, teks) atau pulihkan dari file cadangan.</p>
@@ -1151,6 +1163,7 @@ $$(".tabs button").forEach(function(b){ b.addEventListener("click",function(){
   $$(".tabs button").forEach(function(x){ x.classList.toggle("on",x===b); });
   $$("[data-pane]").forEach(function(p){ p.style.display = p.dataset.pane===b.dataset.tab?"block":"none"; });
   if(b.dataset.tab==="ppdb"&&ADMIN_ONLINE) muatPendaftar();
+  if(b.dataset.tab==="admin") muatAdmin();
 });});
 function selesaiSimpan(pesan){
   return simpanKonten().then(function(){ renderAll(); renderAdminLists(); alert2(pesan); })
@@ -1315,6 +1328,72 @@ function muatPendaftar(){
   });
 }
 $("#ppdbReload").addEventListener("click",muatPendaftar);
+/* ---------- Kelola admin ---------- */
+function muatAdmin(){
+  var box=$("#admList");
+  if(!ADMIN_ONLINE){ box.innerHTML='<div class="alert warn">Kelola admin hanya bisa di mode online. Masuk dengan email+password admin.</div>'; return; }
+  box.innerHTML='<p style="color:var(--muted)">Memuat daftar admin…</p>';
+  apiFetch("/rest/v1/admin_users?select=email,created_at&order=created_at.asc")
+  .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+  .then(function(rows){
+    if(!rows.length){ box.innerHTML='<p style="color:var(--muted)">Belum ada admin.</p>'; return; }
+    box.innerHTML=rows.map(function(x){
+      var diri=String(x.email||"").toLowerCase()===String(ADMIN_EMAIL||"").toLowerCase();
+      return '<div class="admin-item"><span><b>'+esc(x.email)+'</b>'+(diri?' <span class="badge">Anda</span>':'')
+        +'<br><small>Sejak '+esc(String(x.created_at||"").slice(0,10))+'</small></span>'
+        +(diri?'':'<button class="small-btn danger" data-del-admin="'+esc(x.email)+'" type="button">Hapus</button>')+'</div>';
+    }).join("");
+    $$("[data-del-admin]").forEach(function(b){ b.addEventListener("click",function(){
+      var email=b.dataset.delAdmin;
+      if(email.toLowerCase()===String(ADMIN_EMAIL||"").toLowerCase()){ alert2("Tidak bisa menghapus akun sendiri."); return; }
+      if(!confirm("Hapus akses admin "+email+"? Akun loginnya tetap ada, tapi tidak bisa masuk panel admin.")) return;
+      b.disabled=true;
+      apiFetch("/rest/v1/admin_users?email=eq."+encodeURIComponent(email),
+        {method:"DELETE",headers:{"Prefer":"return=minimal"}})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); alert2("Admin dihapus."); muatAdmin(); })
+      .catch(function(){ alert2("Gagal menghapus admin. Pastikan SQL policy admin sudah dijalankan."); b.disabled=false; });
+    });});
+  }).catch(function(){
+    box.innerHTML='<div class="alert warn">Gagal memuat daftar admin. Pastikan akun ini admin dan SQL policy admin sudah dijalankan, lalu coba lagi.</div>';
+  });
+}
+$("#admReload").addEventListener("click",muatAdmin);
+$("#admAdd").addEventListener("click",function(){
+  var email=$("#admNewEmail").value.trim().toLowerCase(), pass=$("#admNewPass").value, msg=$("#admMsg"), btn=this;
+  msg.style.color="var(--red)";
+  if(!ADMIN_ONLINE){ msg.textContent="Hanya bisa di mode online."; return; }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.textContent="Email tidak valid."; return; }
+  if(pass.length<8){ msg.textContent="Password minimal 8 karakter."; return; }
+  btn.disabled=true; btn.textContent="Menambah…"; msg.textContent="";
+  /* Signup memakai anon key saja agar sesi admin saat ini tidak tertimpa. */
+  fetch(backendBase()+"/auth/v1/signup",{method:"POST",
+    headers:{"apikey":PPDB_BACKEND.supabaseAnonKey,"Authorization":"Bearer "+PPDB_BACKEND.supabaseAnonKey,
+      "Content-Type":"application/json"},
+    body:JSON.stringify({email:email,password:pass})})
+  .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ return {ok:r.ok,j:j}; }); })
+  .then(function(res){
+    var sudahAda=res.j&&((res.j.msg||res.j.message||"").toLowerCase().indexOf("already")>=0
+      ||(res.j.user&&res.j.user.identities&&res.j.user.identities.length===0));
+    if(!res.ok&&!sudahAda) throw new Error(res.j.msg||res.j.message||"signup gagal");
+    return apiFetch("/rest/v1/admin_users?on_conflict=email",{method:"POST",
+      headers:{"Content-Type":"application/json","Prefer":"resolution=ignore-duplicates,return=minimal"},
+      body:JSON.stringify({email:email})})
+    .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return sudahAda; });
+  })
+  .then(function(sudahAda){
+    $("#admNewEmail").value=""; $("#admNewPass").value="";
+    msg.style.color="green";
+    msg.textContent=sudahAda
+      ? "Email itu sudah punya akun; akses admin diberikan. Login memakai password akun lamanya."
+      : "Admin ditambahkan. Langsung bisa login dengan email + password tadi.";
+    muatAdmin();
+  })
+  .catch(function(e){
+    msg.textContent="Gagal menambah admin. Periksa email/password, pastikan pendaftaran akun aktif, konfirmasi email mati, dan SQL policy admin sudah dijalankan.";
+  })
+  .finally(function(){ btn.disabled=false; btn.textContent="➕ Tambah Admin"; });
+});
+
 function keluarAdmin(){
   var selesai=function(){
     simpanSesi(null); ADMIN_ONLINE=false; ADMIN_EMAIL=""; tampilLogin();
